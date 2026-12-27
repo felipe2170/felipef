@@ -254,27 +254,8 @@ export function Cv({ locale = "en" }: { locale?: Locale }) {
             <ul className="cv-citations">
               {studyRecords.map((s) => (
                 <li key={s.id}>
-                  <h3 lang={locale}>
-                    {s.path ? (
-                      <Link
-                        href={s.path}
-                        hrefLang={locale === "en" ? undefined : "en"}
-                      >
-                        {s.title}
-                      </Link>
-                    ) : (
-                      s.title
-                    )}
-                  </h3>
+                  <h3 lang="en">{s.title}</h3>
                   <p>{s.detail}</p>
-                  {s.url && (
-                    <p>
-                      <a href={s.url}>
-                        {s.registration}
-                        <ArrowIcon direction="diagonal" inline />
-                      </a>
-                    </p>
-                  )}
                 </li>
               ))}
             </ul>

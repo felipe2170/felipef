@@ -1,10 +1,8 @@
 import {
   acceptedAbstracts,
   presentations,
-  primaryStudies,
   researchOutputs,
   type Presentation,
-  type PrimaryStudy,
   type ResearchOutput,
 } from "./site";
 
@@ -109,12 +107,6 @@ const source = {
       "A review of autoregulation monitoring reports that the lower limit of autoregulation varies from about 40 to 90 mm Hg between adults, which is the argument against one blood-pressure target for every patient.",
     citation: "Vu EL, et al. Br J Anaesth. 2024;132(6):1260-1273",
     doi: "10.1016/j.bja.2024.01.043",
-  },
-  mimic: {
-    finding:
-      "MIMIC-IV is a publicly available, deidentified database from the electronic health record of the Beth Israel Deaconess Medical Center in Boston.",
-    citation: "Johnson AEW, et al. Sci Data. 2023;10(1):1",
-    doi: "10.1038/s41597-022-01899-x",
   },
 } satisfies Record<string, Evidence>;
 
@@ -390,7 +382,6 @@ export const studyPages: StudyPage[] = [
     related: [
       "functional-flow-monitoring-delirium-cardiac-surgery",
       "htk-custodiol-vs-blood-cardioplegia-valve-surgery",
-      "hypotension-warnings-traumatic-brain-injury",
     ],
     about: [
       "Cerebral autoregulation",
@@ -551,7 +542,7 @@ export const studyPages: StudyPage[] = [
       },
     ],
     related: [
-      "opioid-stewardship-orthopedic-surgery",
+      "htk-custodiol-vs-blood-cardioplegia-valve-surgery",
       "prophylactic-intubation-upper-gi-bleeding",
     ],
     about: [
@@ -559,78 +550,6 @@ export const studyPages: StudyPage[] = [
       "Bariatric surgery",
       "Direct oral anticoagulants",
       "Perioperative medicine",
-    ],
-  },
-  {
-    slug: "opioid-stewardship-orthopedic-surgery",
-    studyIds: ["opioid-stewardship"],
-    topic: "Pain and clinical data",
-    title: "Opioid stewardship after orthopedic surgery with machine learning",
-    seoTitle:
-      "Machine Learning for Opioid Stewardship After Orthopedic Surgery",
-    description:
-      "Ongoing MIMIC-IV study: can inpatient analgesia data identify opioid stewardship opportunities at discharge after orthopedic surgery? OSF-registered protocol.",
-    question:
-      "Can inpatient analgesia data help identify opportunities for opioid stewardship at discharge after orthopedic surgery?",
-    context: [
-      "A discharge opioid prescription does not always match what the patient used in the last hospital day. Inpatient records hold that information: doses, timing, and pain scores before discharge.",
-      "This retrospective study uses MIMIC-IV and MIMIC-IV-Note. Cohort definition and extraction are in progress (status of September 26, 2026). Model validation is planned, and no result or clinical benefit is reported yet.",
-    ],
-    evidence: [
-      {
-        finding:
-          "In a US claims cohort of 36,177 opioid-naive adults, 5.9% to 6.5% developed new persistent opioid use after surgery, compared with 0.4% of nonoperative controls.",
-        citation: "Brummett CM, et al. JAMA Surg. 2017;152(6):e170504",
-        doi: "10.1001/jamasurg.2017.0504",
-      },
-      source.mimic,
-    ],
-    related: [
-      "hypotension-warnings-traumatic-brain-injury",
-      "lmwh-vs-doac-thromboprophylaxis-bariatric-surgery",
-    ],
-    post: "clinical-prediction-begins-with-the-clock",
-    about: [
-      "Opioid stewardship",
-      "Orthopedic surgery",
-      "Machine learning",
-      "MIMIC-IV",
-    ],
-  },
-  {
-    slug: "hypotension-warnings-traumatic-brain-injury",
-    studyIds: ["tbi-hypotension"],
-    topic: "Neurocritical care and clinical data",
-    title: "Hypotension warnings after traumatic brain injury",
-    seoTitle:
-      "Machine-Learning Hypotension Warnings After Traumatic Brain Injury",
-    description:
-      "Ongoing MIMIC-IV study of the clinical usefulness and transportability of hypotension warnings from routine data after traumatic brain injury.",
-    question:
-      "Are hypotension warnings built from routine ICU data useful, and transportable, after traumatic brain injury?",
-    context: [
-      "Hypotension is a secondary insult that an injured brain tolerates poorly, so an early warning is attractive. Most models are trained on data that look complete in retrospect. At the bedside, a value can reach the record minutes after the nurse measures it.",
-      "This MIMIC-IV study examines documentation delay, observation frequency, and transportability. Monte Carlo simulations are in progress (status of September 26, 2026).",
-    ],
-    evidence: [
-      {
-        finding:
-          "A 2026 review of machine learning on continuous monitoring in traumatic brain injury found that few studies address arterial hypotension, and that most rely on retrospective data and internal validation.",
-        citation: "Gustafsson MRV, et al. J Neurotrauma. 2026",
-        doi: "10.1177/08977151261486820",
-      },
-      source.mimic,
-    ],
-    related: [
-      "opioid-stewardship-orthopedic-surgery",
-      "cerebral-autoregulation-monitoring-cardiac-surgery",
-    ],
-    post: "clinical-prediction-begins-with-the-clock",
-    about: [
-      "Traumatic brain injury",
-      "Hypotension",
-      "Clinical prediction models",
-      "MIMIC-IV",
     ],
   },
   {
@@ -663,7 +582,7 @@ export const studyPages: StudyPage[] = [
       },
     ],
     related: [
-      "hypotension-warnings-traumatic-brain-injury",
+      "functional-flow-monitoring-delirium-cardiac-surgery",
       "cerebral-autoregulation-monitoring-cardiac-surgery",
     ],
     about: ["Pediatric low-grade glioma", "BRAF V600E", "MAPK inhibitors"],
@@ -729,8 +648,7 @@ export const studyPages: StudyPage[] = [
 
 export type StudyRecord =
   | ({ type: "manuscript" } & ResearchOutput)
-  | ({ type: "conference" } & Presentation)
-  | ({ type: "study" } & PrimaryStudy);
+  | ({ type: "conference" } & Presentation);
 
 const visible = <T extends { status: string }>(item: T) =>
   item.status === "published";
@@ -744,9 +662,6 @@ export function studyRecords(page: StudyPage): StudyRecord[] {
     ...researchOutputs
       .filter((o) => visible(o) && has(o.studyId))
       .map((o) => ({ type: "manuscript" as const, ...o })),
-    ...primaryStudies
-      .filter((o) => visible(o) && has(o.id))
-      .map((o) => ({ type: "study" as const, ...o })),
   ];
 }
 

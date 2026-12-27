@@ -18,9 +18,7 @@ const cleanTitle = (title: string) => title.replace(/\.$/, "");
 
 function status(record: StudyRecord) {
   if (record.type === "conference") return record.format;
-  if (record.type === "manuscript")
-    return `Manuscript ${record.stage.toLowerCase()}`;
-  return "Study in progress";
+  return `Manuscript ${record.stage.toLowerCase()}`;
 }
 
 /** Bylines give initials only. Do not expand them to full names. */
@@ -37,14 +35,6 @@ function authorEntities(names: string) {
 }
 
 function schema(record: StudyRecord, url: string) {
-  if (record.type === "study")
-    return {
-      "@type": "ResearchProject",
-      "@id": `${url}#${record.id}`,
-      name: record.title,
-      description: record.description,
-      ...(record.url ? { sameAs: record.url } : undefined),
-    };
   const base = {
     "@id": `${url}#${record.id}`,
     headline: cleanTitle(record.title),
@@ -86,10 +76,7 @@ function Output({ record }: { record: StudyRecord }) {
         )}
       </p>
       <h3>{cleanTitle(record.title)}</h3>
-      {record.type !== "study" && record.authors && (
-        <Authors names={record.authors} />
-      )}
-      {record.type === "study" && <p>{record.description}</p>}
+      {record.authors && <Authors names={record.authors} />}
       {record.type === "manuscript" && record.registration && (
         <p>
           <a href={prosperoUrl(record.registration)}>
@@ -103,14 +90,6 @@ function Output({ record }: { record: StudyRecord }) {
           {record.citation}{" "}
           <a href={`https://doi.org/${record.doi}`}>
             doi:{record.doi}
-            <ArrowIcon direction="diagonal" inline />
-          </a>
-        </p>
-      )}
-      {record.type === "study" && record.url && (
-        <p>
-          <a href={record.url}>
-            {record.registration}
             <ArrowIcon direction="diagonal" inline />
           </a>
         </p>

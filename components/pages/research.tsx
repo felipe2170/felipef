@@ -18,8 +18,8 @@ export function Research({ locale = "en" }: { locale?: Locale }) {
       >
         <p>
           {t(
-            "I conduct systematic reviews and meta-analyses on ICU sedation, septic shock, cardiac anesthesia, and airway management, and studies with routine clinical data.",
-            "Conduzo revisões sistemáticas e metanálises sobre sedação em UTI, choque séptico, anestesia cardíaca e vias aéreas, além de estudos com dados clínicos de rotina.",
+            "I conduct systematic reviews and meta-analyses on ICU sedation, septic shock, cardiac anesthesia, and airway management.",
+            "Conduzo revisões sistemáticas e metanálises sobre sedação em UTI, choque séptico, anestesia cardíaca e vias aéreas.",
           )}
         </p>
       </Intro>
@@ -51,8 +51,8 @@ export function Research({ locale = "en" }: { locale?: Locale }) {
         <h2>{t("All work", "Todos os trabalhos")}</h2>
         <p className="section-dek">
           {t(
-            "Manuscripts under review are not published articles, and an accepted abstract has not been presented yet. Each title opens a page with the question, the status, and the published evidence.",
-            "Manuscritos em avaliação ainda não são artigos publicados, e um resumo aceito ainda não foi apresentado. Os títulos estão no idioma original e abrem uma página em inglês com a pergunta, a situação e as evidências publicadas.",
+            "Manuscripts under review are not published articles, and an accepted abstract has not been presented yet. Each linked title opens a page with the question, the status, and the published evidence.",
+            "Manuscritos em avaliação ainda não são artigos publicados, e um resumo aceito ainda não foi apresentado. Os títulos estão no idioma original, e os que têm link abrem uma página em inglês com a pergunta, a situação e as evidências publicadas.",
           )}
         </p>
         <ResearchExplorer

@@ -40,8 +40,6 @@ export type ResearchRecord = {
   detail: string;
   url?: string;
   registration?: string;
-  /** Exact registered or full title, when the display title is shorter. */
-  fullTitle?: string;
   /** English study page, when one exists. */
   path?: string;
   tags: string;

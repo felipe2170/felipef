@@ -2,7 +2,6 @@ import {
   acceptedAbstracts,
   additionalStudies,
   presentations,
-  primaryStudies,
   researchOutputs,
   type Presentation,
 } from "./site";
@@ -172,36 +171,6 @@ export function getResearchRecords(locale: Locale): ResearchRecord[] {
         url: o.doi && `https://doi.org/${o.doi}`,
         path: studyPath(o.studyId),
         tags: "conference congresso " + tagsFor(o.studyId),
-      })),
-    ...primaryStudies
-      .filter((s) => s.status === "published")
-      .map((s) => ({
-        id: s.id,
-        studyId: s.id,
-        kind: "studies" as const,
-        group: "studies" as const,
-        title:
-          locale === "pt-BR"
-            ? s.id === "opioid-stewardship"
-              ? "Uso criterioso de opioides após cirurgia ortopédica"
-              : "Alertas de hipotensão após traumatismo cranioencefálico"
-            : s.shortTitle,
-        fullTitle: s.title,
-        stage: stageText("In progress", locale),
-        detail: t(
-          s.description,
-          s.id === "opioid-stewardship"
-            ? "Estudo retrospectivo com MIMIC-IV e MIMIC-IV-Note. Definição e extração da coorte em andamento; a validação do modelo está planejada."
-            : "Estudo com MIMIC-IV sobre atraso de registro, frequência das observações e transportabilidade. Simulações de Monte Carlo em andamento.",
-        ),
-        registration: s.registration,
-        url: s.url,
-        path: studyPath(s.id),
-        tags:
-          "MIMIC-IV" +
-          (s.id === "opioid-stewardship"
-            ? " opioid opioides"
-            : " hypotension hipotensão"),
       })),
     ...additionalStudies.map((s) => ({
       id: s.id,

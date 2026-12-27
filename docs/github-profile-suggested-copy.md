@@ -18,6 +18,5 @@ As of December 2026:
 
 - **Accepted for 2027:** one poster at the ATS International Conference (inhaled vs intravenous sedation) and seven abstracts at the SCCM Critical Care Congress.
 - **Manuscripts under review:** three systematic reviews, on cerebral autoregulation monitoring in cardiac surgery, prophylactic intubation before endoscopy in upper GI bleeding, and septal myectomy with mitral repair or replacement.
-- **Ongoing studies:** two MIMIC-IV projects, on opioid stewardship after orthopedic surgery and hypotension warnings after traumatic brain injury. No completed validation is claimed.
 
 [Website](https://www.felipef.com) · [Research](https://www.felipef.com/research) · [CV](https://www.felipef.com/cv) · [LinkedIn](https://www.linkedin.com/in/felipedcfigueiredo)

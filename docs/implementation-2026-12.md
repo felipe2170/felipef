@@ -6,7 +6,8 @@ Source: `Felipe_Figueiredo_CV_1.docx`, supplied by the user. The DOCX is copied 
 
 - Status changed from MD candidate to MD (UFMG, December 2026). Portuguese pages say "graduado em Medicina". They do not use "médico", because the CV gives no professional registration.
 - The site now describes the Afya work as the CV does: technical development of a clinical-AI tool, quality control of a foundation model, and educational content. It must not describe the user as a reviewer of language-model outputs.
-- Outputs: 3 manuscripts under review, 3 in preparation, 8 abstracts accepted for 2027 (ATS 1, SCCM 7), 4 earlier abstracts and posters, 3 ongoing studies.
+- Outputs: 3 manuscripts under review, 3 in preparation, 8 abstracts accepted for 2027 (ATS 1, SCCM 7), 4 earlier abstracts and posters, 1 ongoing study.
+- Removed at the user's request (December 27, 2026): the two MIMIC-IV projects, on opioid stewardship and on hypotension warnings after traumatic brain injury. Their records, study pages and links are gone, and the article on prediction timing no longer refers to them. The skills list keeps "MIMIC-IV and eICU-CRD critical care databases", because the CV lists it as a skill.
 - HTK cardioplegia and the remimazolam network meta-analysis moved from "under review" to "in preparation", as in the CV.
 - `afya-medqol` is hidden (`status: "draft"`), because the CV no longer lists it.
 - Changed decision: the site now shows the Clinia figure (about 200 users) and the audience of the Afya tool. The October update omitted them. The December CV states both, and the Afya text attributes the audience to the tool.
@@ -26,9 +27,9 @@ Source: `Felipe_Figueiredo_CV_1.docx`, supplied by the user. The DOCX is copied 
 Audience: the United States, in US English. Portuguese pages keep `hreflang` alternates.
 
 1. **Name.** One canonical name on every page, and one `Person` entity with a stable `@id`. The About page shows the variants in visible text, and the structured data repeats only those variants.
-2. **Research topics.** One page for each question at `/research/<slug>` (18 pages). Titles use the terms that clinicians search for. Each page has the exact output title, its status, and published evidence with DOI links.
+2. **Research topics.** One page for each question at `/research/<slug>` (16 pages). Titles use the terms that clinicians search for. Each page has the exact output title, its status, and published evidence with DOI links.
 3. **Article.** `/blog/inhaled-vs-iv-sedation-icu` covers the topic of the ATS 2027 poster. It uses published work by other groups only.
-4. **Technical.** Unique title and description for each page, breadcrumbs, `BlogPosting` and `ProfilePage` data, a sitemap with 35 URLs, a descriptive portrait file name, and a redirect from the old portrait address.
+4. **Technical.** Unique title and description for each page, breadcrumbs, `BlogPosting` and `ProfilePage` data, a sitemap with 33 URLs, a descriptive portrait file name, and a redirect from the old portrait address.
 
 No page contains hidden text or repeated keyword lists. Position in search results depends on indexing and on external links, so no position is claimed.
 
@@ -52,8 +53,8 @@ No page contains hidden text or repeated keyword lists. Position in search resul
 ## Verification
 
 - TypeScript check and production build: pass.
-- Playwright: 25 tests pass. They cover status codes, axe checks on 19 routes (390 and 1440 px, light and dark), all internal links, unique titles and descriptions, structured data, name variants, and the absence of superseded statements.
-- A separate axe run covered all 35 indexed pages, light at 1440 px and dark at 390 px. It found one heading-order error on the two CV pages. The error is corrected.
+- Playwright: 26 tests pass. They cover status codes, axe checks on 19 routes (390 and 1440 px, light and dark), all internal links, unique titles and descriptions, structured data, name variants, and the absence of superseded statements.
+- A separate axe run covered all 35 pages that existed before the removal of the two studies, light at 1440 px and dark at 390 px. It found one heading-order error on the two CV pages. The error is corrected.
 - One test failed intermittently because it clicked the language link before the previous navigation ended. The test now waits for that navigation, and 40 of 40 repeats pass.
 - Screens were inspected at 320, 390, 768, 1024 and 1440 px, and in print for the CV page.
 - Not tested: Safari, Firefox, screen readers, and field performance.

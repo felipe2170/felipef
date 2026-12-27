@@ -22,7 +22,7 @@ const routes = [
   "/pt-br/cv",
   "/pt-br/contact",
   "/research/inhaled-vs-intravenous-sedation-icu",
-  "/research/opioid-stewardship-orthopedic-surgery",
+  "/research/htk-custodiol-vs-blood-cardioplegia-valve-surgery",
   "/blog",
   "/blog/inhaled-vs-iv-sedation-icu",
   "/blog/clinical-prediction-begins-with-the-clock",

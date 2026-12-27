@@ -75,7 +75,7 @@ export function ResearchExplorer({
   }
   const matching = records.filter((r) =>
     normalize(
-      `${r.title} ${r.fullTitle ?? ""} ${r.authors ?? ""} ${r.detail} ${r.registration ?? ""} ${r.stage} ${r.tags}`,
+      `${r.title} ${r.authors ?? ""} ${r.detail} ${r.registration ?? ""} ${r.stage} ${r.tags}`,
     ).includes(normalize(query.trim())),
   );
   const count = (f: Filter) =>
@@ -148,7 +148,7 @@ export function ResearchExplorer({
             <ul className="research-records">
               {items.map((r) => (
                 <li key={r.id} id={`record-${r.id}`}>
-                  <h4 lang={r.kind === "studies" ? locale : "en"}>
+                  <h4 lang="en">
                     {r.path ? (
                       <Link
                         href={r.path}
@@ -171,12 +171,6 @@ export function ResearchExplorer({
                       </a>
                     )}
                   </p>
-                  {r.fullTitle && (
-                    <p>
-                      {t("Full title: ", "Título completo: ")}
-                      <span lang="en">{r.fullTitle}</span>
-                    </p>
-                  )}
                 </li>
               ))}
             </ul>

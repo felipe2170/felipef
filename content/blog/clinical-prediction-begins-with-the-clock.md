@@ -2,14 +2,12 @@
 title: "Clinical prediction begins with the clock"
 summary: "Before evaluating a warning model, define when its inputs become available, when a decision is made, and what the warning could change."
 date: "2026-09-30"
-updated: "2026-10-22"
+updated: "2026-12-27"
 language: "en"
 status: "published"
 ---
 
 A clinical prediction model needs a clear point in time at which its prediction would be used. Without that definition, an apparently useful result may depend on information that was unavailable when the decision had to be made.
-
-This is a methodological question in my ongoing work on routine-data hypotension warnings after traumatic brain injury. The study is examining documentation delay, observation frequency, and transportability using MIMIC-IV data. Monte Carlo simulations are in progress. I am describing the question here, rather than reporting a completed validation or a clinical result.
 
 ## A measurement has more than one time
 
@@ -19,7 +17,7 @@ That distinction should influence how the prediction task is defined. A defensib
 
 ![Synthetic timing example: measured at 09:50, prediction at 10:00, recorded at 10:12. The value is excluded from the prediction because it became available afterwards.](/images/prediction-timing.svg)
 
-For example, a value measured at 09:50 but entered at 10:12 would be unavailable to a prediction made at 10:00. These times are synthetic and illustrate an availability rule, not a result from my study.
+For example, a value measured at 09:50 but entered at 10:12 would be unavailable to a prediction made at 10:00. These times are synthetic and illustrate an availability rule, not a study result.
 
 ## Observation frequency is part of the clinical setting
 
@@ -35,9 +33,4 @@ Discrimination addresses one part of the problem. A warning also needs a plausib
 
 Retrospective evaluation can help establish whether a proposed warning deserves further study. It does not demonstrate that using the warning improves care. That requires additional evidence, with the evaluation matched to the claim.
 
-For this work, the immediate task is to make the timing assumptions explicit and examine how much the findings depend on them. A careful definition of the clock is part of defining the clinical question.
-
-## References and related work
-
-- Johnson AEW et al. [MIMIC-IV, a freely accessible electronic health record dataset](https://doi.org/10.1038/s41597-022-01899-x). Scientific Data (2023).
-- [Ongoing primary studies](/research#primary-studies).
+The first task is to make the timing assumptions explicit and examine how much the findings depend on them. A careful definition of the clock is part of defining the clinical question.

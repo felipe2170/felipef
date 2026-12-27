@@ -16,7 +16,7 @@ const routes = [...core, ...studies];
 const audited = [
   ...core,
   studies[0],
-  "/research/opioid-stewardship-orthopedic-surgery",
+  "/research/htk-custodiol-vs-blood-cardioplegia-valve-surgery",
 ];
 const halves = [
   audited.slice(0, Math.ceil(audited.length / 2)),
@@ -60,10 +60,10 @@ test("research collection, combined filters, shared URLs, history, and recovery"
 }) => {
   await page.goto("/research");
   const search = page.getByRole("searchbox", { name: "Search research" });
-  await search.fill("opioid");
+  await search.fill("Circulation");
   await expect(page.locator(".research-records > li")).toHaveCount(1);
   await expect(page.locator(".research-records")).toContainText(
-    "Opioid stewardship",
+    "Histidine-Tryptophan-Ketoglutarate",
   );
   await expect(
     page.locator(".research-records a[href^='https://doi.org/']"),
@@ -107,7 +107,7 @@ test("research collection, combined filters, shared URLs, history, and recovery"
   await page
     .getByRole("button", { name: "Show all research", exact: true })
     .click();
-  await expect(page.locator(".research-records > li")).toHaveCount(21);
+  await expect(page.locator(".research-records > li")).toHaveCount(19);
 });
 
 test("mobile keyboard menu: focus, Escape, route changes, resize", async ({
@@ -391,13 +391,13 @@ test("skip link, anchors, text enlargement, and reflow", async ({ page }) => {
 test("preferred host redirects and missing-page status", async ({
   request,
 }) => {
-  const response = await request.get("/research?q=opioid", {
+  const response = await request.get("/research?q=sedation", {
     headers: { host: "felipef.com" },
     maxRedirects: 0,
   });
   expect(response.status()).toBe(308);
   expect(response.headers().location).toBe(
-    "https://www.felipef.com/research?q=opioid",
+    "https://www.felipef.com/research?q=sedation",
   );
   const missing = await request.get("/not-a-real-page");
   expect(missing.status()).toBe(404);
@@ -419,7 +419,7 @@ test("narrow portrait and language navigation do not obscure content or retain u
       .evaluate((el) => el.scrollWidth <= el.clientWidth),
   ).toBeTruthy();
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/research?q=opioid");
+  await page.goto("/research?q=sedation");
   await page.getByRole("link", { name: "About", exact: true }).first().click();
   // Until this navigation commits, the language link still belongs to /research.
   await expect(page).toHaveURL(/\/about$/);
@@ -522,4 +522,24 @@ test("superseded profile statements do not return", async ({ request }) => {
     ])
       expect(html, `${route}: ${phrase}`).not.toMatch(phrase);
   }
+});
+
+test("withdrawn studies stay off every page", async ({ request }) => {
+  for (const route of [...routes, "/sitemap.xml"]) {
+    const html = await (await request.get(route)).text();
+    for (const phrase of [
+      /opioid stewardship/i,
+      /hypotension warnings/i,
+      /traumatic brain injury/i,
+      /traumatismo cranioencefálico/i,
+      /MIMIC-IV-Note/i,
+      /4KWRF/i,
+    ])
+      expect(html, `${route}: ${phrase}`).not.toMatch(phrase);
+  }
+  for (const slug of [
+    "opioid-stewardship-orthopedic-surgery",
+    "hypotension-warnings-traumatic-brain-injury",
+  ])
+    expect((await request.get(`/research/${slug}`)).status()).toBe(404);
 });

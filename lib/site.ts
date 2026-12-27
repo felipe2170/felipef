@@ -85,17 +85,6 @@ export interface Presentation {
   status: ContentStatus;
 }
 
-export interface PrimaryStudy {
-  id: string;
-  title: string;
-  shortTitle: string;
-  description: string;
-  stage: string;
-  registration?: string;
-  url?: string;
-  status: ContentStatus;
-}
-
 export interface ProjectCaseStudy {
   slug: string;
   title: string;
@@ -261,36 +250,11 @@ export const researchInterests: ResearchInterest[] = [
 ];
 
 // Source: user-supplied Felipe_Figueiredo_CV_1.docx, modified December 21, 2026.
-// Primary studies and the retained autoregulation project come from the
-// September 26, 2026 source; the December CV does not list them.
+// The retained autoregulation project comes from the September 26, 2026 source;
+// the December CV does not list it.
 // Visibility (status) and scholarly progress (stage/format) are separate concepts.
 export const researchContribution =
   "Selected first-author reviews involved question and protocol development, literature searching and screening, project coordination, manuscript drafting, and submission. Statistical analyses were performed in R where applicable; all review stages involved at least two investigators.";
-
-export const primaryStudies: PrimaryStudy[] = [
-  {
-    id: "opioid-stewardship",
-    shortTitle: "Opioid stewardship after orthopedic surgery",
-    title:
-      "From Inpatient Analgesia to Discharge Prescribing: Clinically Validated Machine Learning to Identify Opioid Stewardship Opportunities After Orthopedic Surgery",
-    description:
-      "A retrospective MIMIC-IV/MIMIC-IV-Note EHR model-validation study. Validation is part of the planned study; no completed validation or clinical benefit is claimed.",
-    stage: "Cohort definition and extraction in progress",
-    registration: "OSF · 10.17605/OSF.IO/4KWRF",
-    url: "https://doi.org/10.17605/OSF.IO/4KWRF",
-    status: "published",
-  },
-  {
-    id: "tbi-hypotension",
-    shortTitle: "Hypotension warnings after traumatic brain injury",
-    title:
-      "Clinical Usefulness and Transportability of Routine-Data Hypotension Warnings After Traumatic Brain Injury",
-    description:
-      "A MIMIC-IV neurocritical-care machine-learning study evaluating documentation delay, observation frequency, and transportability.",
-    stage: "Monte Carlo simulations in progress",
-    status: "published",
-  },
-];
 
 export const researchOutputs: ResearchOutput[] = [
   {

@@ -100,12 +100,6 @@ export function About({ locale = "en" }: { locale?: Locale }) {
           </p>
           <p>
             {t(
-              "I also work with routinely collected clinical data. Two studies in progress use MIMIC-IV: one on opioid prescribing after orthopedic surgery and one on hypotension warnings after traumatic brain injury.",
-              "Também trabalho com dados clínicos de rotina. Dois estudos em andamento usam o MIMIC-IV: um sobre prescrição de opioides após cirurgia ortopédica e outro sobre alertas de hipotensão após traumatismo cranioencefálico.",
-            )}
-          </p>
-          <p>
-            {t(
               "My earlier research was in the laboratory and in a patient cohort. In 2022, I ran cardiovascular experiments in mouse models at the UFMG Hypertension Laboratory. In 2024, at Instituto Alfa de Gastroenterologia, I coordinated recruitment and informed consent for a prospective microbiome cohort of liver transplant recipients and processed its biospecimens.",
               "Antes disso, trabalhei em laboratório e em uma coorte de pacientes. Em 2022, realizei experimentos cardiovasculares em modelos murinos no Laboratório de Hipertensão da UFMG. Em 2024, no Instituto Alfa de Gastroenterologia, coordenei o recrutamento e o consentimento informado de uma coorte prospectiva de microbioma em receptores de transplante hepático e processei as amostras biológicas.",
             )}

@@ -18,7 +18,6 @@ export const stageText = (stage: string, locale: Locale) =>
         "Digital poster": "Pôster digital",
         "Review presentation": "Apresentação de revisão",
         "Case presentation": "Apresentação de caso",
-        "In progress": "Em andamento",
         "Research project": "Projeto de pesquisa",
       }[stage] ?? stage);
 /** Dates in the page language. Accepts an ISO date. */
