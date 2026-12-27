@@ -1,43 +1,47 @@
 import Link from "next/link";
 import { JsonLd } from "./json-ld";
-import { siteProfile } from "../lib/site";
+import { localizedPath, type Locale } from "@/lib/locale";
+import { breadcrumbList } from "@/lib/structured-data";
 
 type Breadcrumb = {
   label: string;
   href?: string;
 };
 
-export function Breadcrumbs({ items }: { items: Breadcrumb[] }) {
-  const allItems = [{ label: "Profile", href: "/" }, ...items];
-
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: allItems.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.label,
-      item: item.href ? `${siteProfile.url}${item.href}` : undefined,
-    })),
-  };
+export function Breadcrumbs({
+  items,
+  locale = "en",
+}: {
+  items: Breadcrumb[];
+  locale?: Locale;
+}) {
+  const home = localizedPath("/", locale);
+  const allItems: Breadcrumb[] = [
+    { label: locale === "en" ? "Home" : "Início", href: home },
+    ...items,
+  ];
 
   return (
     <>
-      <JsonLd data={structuredData} />
-      <nav className="breadcrumbs" aria-label="Breadcrumb">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          ...breadcrumbList(
+            allItems.map((item) => ({ name: item.label, path: item.href })),
+          ),
+        }}
+      />
+      <nav
+        className="breadcrumbs"
+        aria-label={locale === "en" ? "Breadcrumb" : "Navegação estrutural"}
+      >
         <ol>
           {allItems.map((item, index) => (
-            <li key={`${item.label}-${index}`}>
+            <li key={item.label}>
               {item.href && index < allItems.length - 1 ? (
                 <Link href={item.href}>{item.label}</Link>
               ) : (
-                <span
-                  aria-current={
-                    index === allItems.length - 1 ? "page" : undefined
-                  }
-                >
-                  {item.label}
-                </span>
+                <span aria-current="page">{item.label}</span>
               )}
             </li>
           ))}

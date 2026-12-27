@@ -36,26 +36,14 @@ const themeScript = `
 export const metadata: Metadata = {
   metadataBase: new URL(siteProfile.url),
   title: {
-    default: `${siteProfile.name} — Medical Student at UFMG`,
-    template: `%s — ${siteProfile.name}`,
+    default: `${siteProfile.name}, ${siteProfile.credential} | Anesthesiology Research`,
+    template: `%s | ${siteProfile.name}`,
   },
   description: siteProfile.description,
   applicationName: siteProfile.name,
   authors: [{ name: siteProfile.name, url: siteProfile.url }],
   creator: siteProfile.name,
   publisher: siteProfile.name,
-  category: "Academic profile",
-  keywords: [
-    "Felipe de Carvalho Figueiredo",
-    "Felipe Figueiredo UFMG",
-    "Felipe Figueiredo anesthesiology",
-    "Felipe Figueiredo estudante de medicina",
-    "felipedcfigueiredo",
-    "systematic review",
-    "meta-analysis",
-    "medical research",
-    "health technology",
-  ],
   referrer: "origin-when-cross-origin",
   formatDetection: {
     address: false,
@@ -63,8 +51,11 @@ export const metadata: Metadata = {
     telephone: false,
   },
   icons: {
-    icon: "/icon.svg",
-    shortcut: "/icon.svg",
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
   },
 };
 
@@ -72,7 +63,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5ef" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f5ef" },
     { media: "(prefers-color-scheme: dark)", color: "#15251f" },
   ],
   colorScheme: "light dark",

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { localizedPath, type Locale } from "@/lib/locale";
+import { Monogram } from "./monogram";
 import { ThemeToggle } from "./theme-toggle";
 
 const navigation = [
@@ -14,6 +15,14 @@ const navigation = [
   { href: "/blog", label: "Writing" },
   { href: "/contact", label: "Contact" },
 ] as const;
+
+/** Address of the same page in the other language. Some pages are English only. */
+function otherLanguagePath(pathname: string, pt: boolean) {
+  if (pt) return pathname.replace(/^\/pt-br/, "") || "/";
+  if (pathname.startsWith("/blog")) return "/pt-br";
+  if (pathname.startsWith("/research/")) return "/pt-br/research";
+  return localizedPath(pathname, "pt-BR");
+}
 
 export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
   const pt = locale === "pt-BR";
@@ -118,9 +127,7 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
           onClick={() => setMenuOpen(false)}
           title={pt ? "Início" : "Home"}
         >
-          <span className="wordmark__monogram" aria-hidden="true">
-            ff
-          </span>
+          <Monogram className="wordmark__monogram" />
           <span className="wordmark__name">Felipe C. Figueiredo</span>
         </Link>
 
@@ -187,16 +194,11 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
             </div>
             <div className="primary-nav__utility">
               <Link
-                href={
-                  (pt
-                    ? pathname.replace(/^\/pt-br/, "") || "/"
-                    : pathname.startsWith("/blog")
-                      ? "/pt-br"
-                      : localizedPath(pathname, "pt-BR")) + queryString
-                }
+                href={otherLanguagePath(pathname, pt) + queryString}
                 onClick={() => setMenuOpen(false)}
                 lang={pt ? "en" : "pt-BR"}
-                aria-label={pt ? "Read in English" : "Ler em português"}
+                hrefLang={pt ? "en" : "pt-BR"}
+                aria-label={pt ? "EN: Read in English" : "PT: Ler em português"}
               >
                 {pt ? "EN" : "PT"}
               </Link>

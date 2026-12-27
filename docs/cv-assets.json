@@ -1,16 +1,16 @@
 {
-  "source": "User-supplied FelipeCVLatest.docx",
-  "sourceModified": "2026-10-21T21:27:51Z",
+  "sourceModified": "2026-12-21T22:06:00Z",
   "docxCopiedByteForByte": true,
+  "pdfExport": "LibreOffice (scripts/render-cv.py)",
   "pdfTextParity": true,
   "files": {
     "Felipe_de_Carvalho_Figueiredo_CV.docx": {
-      "sha256": "a99bb0605db58b6fca1761f2f9ddbf3933d8bfc9c72adee40c558515c4f80bda",
-      "bytes": 18441
+      "sha256": "f088df02ed09ecf9907690c725e46cd36b19af652159696950dd9dec46c3883b",
+      "bytes": 20720
     },
     "Felipe_de_Carvalho_Figueiredo_CV.pdf": {
-      "sha256": "b5d8cfc11d3e2f308c1dacaec3c336754b60ad184815fec64401dcc2225336dc",
-      "bytes": 71356
+      "sha256": "2cf68fc86fd5abd0bca3cc9325dcc98722a72f501039c2b96818e7b67d423ddf",
+      "bytes": 86596
     }
   }
 }

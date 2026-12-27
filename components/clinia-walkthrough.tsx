@@ -7,11 +7,11 @@ export function CliniaWalkthrough({ locale = "en" }: { locale?: Locale }) {
         <span className="clinia-wordmark">
           clinia<span> / </span>
         </span>
-        <span>{t("A student’s workspace", "Um espaço para o internato")}</span>
+        <span>{t("Illustration", "Ilustração")}</span>
       </div>
       <ol className="workflow-steps">
         <li>
-          <span>01 / {t("Rotation", "Rodízio")}</span>
+          <span>{t("Rotation", "Rodízio")}</span>
           <strong>{t("Anesthesiology", "Anestesiologia")}</strong>
           <p>
             {t(
@@ -21,7 +21,7 @@ export function CliniaWalkthrough({ locale = "en" }: { locale?: Locale }) {
           </p>
         </li>
         <li>
-          <span>02 / {t("Learning note", "Anotação de aprendizado")}</span>
+          <span>{t("Learning note", "Anotação de aprendizado")}</span>
           <strong>
             {t("A question to revisit", "Uma pergunta para retomar")}
           </strong>
@@ -33,7 +33,7 @@ export function CliniaWalkthrough({ locale = "en" }: { locale?: Locale }) {
           </p>
         </li>
         <li>
-          <span>03 / {t("Case log", "Registro de casos")}</span>
+          <span>{t("Case log", "Registro de casos")}</span>
           <strong>
             {t("Connect the experience", "Relacione a experiência")}
           </strong>
@@ -47,8 +47,8 @@ export function CliniaWalkthrough({ locale = "en" }: { locale?: Locale }) {
       </ol>
       <figcaption>
         {t(
-          "Illustrative workflow · synthetic entries. This is an explanation of the intended workflow, not a screenshot or live demo.",
-          "Fluxo ilustrativo · exemplos fictícios. Esta é uma explicação do fluxo proposto, não uma captura do aplicativo nem uma demonstração ao vivo.",
+          "Illustration of the workflow with invented entries. It is not a screenshot.",
+          "Ilustração do fluxo com exemplos fictícios. Não é uma captura de tela.",
         )}
       </figcaption>
     </figure>

@@ -4,14 +4,19 @@ export type ProjectStage = "concept" | "prototype" | "active";
 export interface SiteProfile {
   name: string;
   shortName: string;
+  credential: string;
+  /** Other forms of the name used in publications, records, and searches. */
+  nameVariants: string[];
+  publicationName: string;
   url: string;
   locale: "en";
   alternateLocale: "pt-BR";
   location: string;
-  headline: string;
   description: string;
-  academicStatus: string;
-  expectedGraduation: string;
+  degree: {
+    name: string;
+    conferred: string;
+  };
   affiliation: {
     name: string;
     shortName: string;
@@ -25,6 +30,7 @@ export interface SiteProfile {
     linkedin: string;
     github: string;
   };
+  cvDate: string;
   updatedAt: string;
 }
 
@@ -50,7 +56,7 @@ export interface ResearchOutput {
   title: string;
   authors?: string;
   year: number;
-  stage: "Under review" | "Prepared for submission";
+  stage: "Under review" | "In preparation";
   journal?: string;
   methods?: string;
   registration?: string;
@@ -66,21 +72,16 @@ export interface Presentation {
   venue: string;
   format:
     | "Accepted for presentation"
-    | "Accepted digital poster"
+    | "Accepted poster presentation"
+    | "Poster · Published abstract"
+    | "Digital poster"
     | "Review presentation"
-    | "Case presentation"
-    | "Submitted abstract · decision pending";
-  status: ContentStatus;
-}
-
-export interface PrimaryStudy {
-  id: string;
-  title: string;
-  shortTitle: string;
-  description: string;
-  stage: string;
-  registration?: string;
-  url?: string;
+    | "Case presentation";
+  /** Conference place and month, only when the source states them. */
+  when?: string;
+  /** Published abstract, as cited in the source CV. */
+  citation?: string;
+  doi?: string;
   status: ContentStatus;
 }
 
@@ -108,21 +109,34 @@ export interface BlogPost {
   language: "en" | "pt-BR";
   status: ContentStatus;
   image?: string;
+  study?: string;
 }
 
 export const siteProfile: SiteProfile = {
   name: "Felipe de Carvalho Figueiredo",
   shortName: "Felipe C. Figueiredo",
+  credential: "MD",
+  nameVariants: [
+    "Felipe C. Figueiredo",
+    "Felipe Carvalho Figueiredo",
+    "Felipe Figueiredo Carvalho",
+    "Felipe Figueiredo",
+    "Felipe Carvalho",
+    "Carvalho Figueiredo, Felipe",
+    "Figueiredo, Felipe de Carvalho",
+    "Figueiredo FC",
+  ],
+  publicationName: "Figueiredo FC",
   url: "https://www.felipef.com",
   locale: "en",
   alternateLocale: "pt-BR",
   location: "Belo Horizonte, Brazil",
-  headline:
-    "MD candidate at UFMG, working across anesthesiology, evidence synthesis, and health technology.",
   description:
-    "Felipe de Carvalho Figueiredo is a final-year medical student at UFMG, an Assistant Editor and Healthcare Consultant at Afya, and a researcher working across anesthesiology, evidence synthesis, and health technology.",
-  academicStatus: "MD candidate · Final-year medical student",
-  expectedGraduation: "December 2026",
+    "Felipe de Carvalho Figueiredo, MD (UFMG), conducts systematic reviews and meta-analyses in anesthesiology, perioperative medicine, and critical care, and develops clinical AI at Afya.",
+  degree: {
+    name: "Doctor of Medicine (M.D.)",
+    conferred: "December 2026",
+  },
   affiliation: {
     name: "Universidade Federal de Minas Gerais",
     shortName: "UFMG",
@@ -136,19 +150,20 @@ export const siteProfile: SiteProfile = {
     linkedin: "https://www.linkedin.com/in/felipedcfigueiredo",
     github: "https://github.com/felipe2170",
   },
-  updatedAt: "2026-10-22",
+  cvDate: "2026-12-21",
+  updatedAt: "2026-12-27",
 };
 
 export const experiences: Experience[] = [
   {
-    title: "Medical training",
-    institution: "Universidade Federal de Minas Gerais",
+    title: "Doctor of Medicine (M.D.)",
+    institution: "Universidade Federal de Minas Gerais (UFMG)",
     place: "Belo Horizonte, Brazil",
-    period: "Expected Dec 2026",
+    period: "Dec 2026",
     description:
-      "Final-year clinical training with a principal interest in anesthesiology, perioperative medicine, and care of critically ill patients.",
+      "Medical degree, with a principal interest in anesthesiology, perioperative medicine, and critical care.",
     details: [
-      "WES course-by-course evaluated GPA: 3.73/4.00, based on 245 completed credit hours through the 10th semester.",
+      "GPA: 3.73/4.0 (WES course-by-course evaluation through the 10th semester).",
       "USMLE Step 1: Pass (September 2026).",
     ],
     status: "published",
@@ -168,7 +183,12 @@ export const experiences: Experience[] = [
     place: "Brazil",
     period: "Jan 2026 — present",
     description:
-      "Authors evidence-based clinical educational content, reviews large-language-model outputs, and contributes clinical-domain expertise to digital tools for medical education and bedside information retrieval.",
+      "Develops clinical AI and evidence-based content for physicians and medical students at one of Latin America’s largest digital medical education platforms.",
+    details: [
+      "Contributes to the technical development of a clinical-AI tool used as an evidence source for bedside decision-making. The tool serves an estimated 400,000 registered and 150,000 monthly active physicians across Latin America.",
+      "Conducts quality control of a large language foundation model.",
+      "Writes evidence-based educational content.",
+    ],
     status: "published",
   },
 ];
@@ -195,8 +215,8 @@ export const researchExperience: Experience[] = [
     description:
       "Contributed to preclinical cardiovascular research on blood-pressure regulation using MRGPRD-knockout mouse models.",
     details: [
-      "Performed tail-cuff plethysmography and analyzed cardiovascular physiology data.",
-      "Performed spectrophotometric assays, biospecimen preparation, and vascular-reactivity experiments evaluating alamandine-mediated responses and arterial stiffness.",
+      "Measured blood pressure by tail-cuff plethysmography and analyzed cardiovascular physiology data.",
+      "Carried out spectrophotometric assays, biospecimen preparation, and vascular-reactivity experiments on alamandine-mediated responses and arterial stiffness.",
     ],
     status: "published",
   },
@@ -229,48 +249,38 @@ export const researchInterests: ResearchInterest[] = [
   },
 ];
 
-// Source: user-supplied Felipe_Figueiredo_CV.docx, modified September 26, 2026.
+// Source: user-supplied Felipe_Figueiredo_CV_1.docx, modified December 21, 2026.
+// The retained autoregulation project comes from the September 26, 2026 source;
+// the December CV does not list it.
 // Visibility (status) and scholarly progress (stage/format) are separate concepts.
 export const researchContribution =
   "Selected first-author reviews involved question and protocol development, literature searching and screening, project coordination, manuscript drafting, and submission. Statistical analyses were performed in R where applicable; all review stages involved at least two investigators.";
 
-export const primaryStudies: PrimaryStudy[] = [
-  {
-    id: "opioid-stewardship",
-    shortTitle: "Opioid stewardship after orthopedic surgery",
-    title:
-      "From Inpatient Analgesia to Discharge Prescribing: Clinically Validated Machine Learning to Identify Opioid Stewardship Opportunities After Orthopedic Surgery",
-    description:
-      "A retrospective MIMIC-IV/MIMIC-IV-Note EHR model-validation study. Validation is part of the planned study; no completed validation or clinical benefit is claimed.",
-    stage: "Cohort definition and extraction in progress",
-    registration: "OSF · 10.17605/OSF.IO/4KWRF",
-    url: "https://doi.org/10.17605/OSF.IO/4KWRF",
-    status: "published",
-  },
-  {
-    id: "tbi-hypotension",
-    shortTitle: "Hypotension warnings after traumatic brain injury",
-    title:
-      "Clinical Usefulness and Transportability of Routine-Data Hypotension Warnings After Traumatic Brain Injury",
-    description:
-      "A MIMIC-IV neurocritical-care machine-learning study evaluating documentation delay, observation frequency, and transportability.",
-    stage: "Monte Carlo simulations in progress",
-    status: "published",
-  },
-];
-
 export const researchOutputs: ResearchOutput[] = [
   {
-    id: "remimazolam-network-manuscript",
-    studyId: "remimazolam-network",
+    id: "autoregulation-cardiac-manuscript",
+    studyId: "autoregulation-cardiac-surgery",
     title:
-      "Remimazolam as a Novel Sedative Agent in Adult Intensive Care Units: A Systematic Review and Network Meta-Analysis",
+      "Cerebral Autoregulation and Flow Monitoring for Neurocognitive Outcomes After Cardiac Surgery",
     authors: "Figueiredo FC, et al",
     year: 2026,
     stage: "Under review",
-    journal: "Journal of Critical Care",
-    methods: "Systematic review and network meta-analysis",
-    registration: "PROSPERO CRD420261437255",
+    journal: "Journal of Neurosurgical Anesthesiology",
+    methods: "Systematic review",
+    registration: "PROSPERO CRD420261474280",
+    status: "published",
+  },
+  {
+    id: "ugib-intubation-manuscript",
+    studyId: "ugib-intubation",
+    title:
+      "Prophylactic Pre-Endoscopic Intubation in Acute Upper GI Bleeding: Systematic Review & Meta-Analysis",
+    authors: "Figueiredo FC, et al",
+    year: 2026,
+    stage: "Under review",
+    journal: "Journal of the Intensive Care Society",
+    methods: "Systematic review and meta-analysis",
+    registration: "PROSPERO CRD420261492790",
     status: "published",
   },
   {
@@ -287,6 +297,18 @@ export const researchOutputs: ResearchOutput[] = [
     status: "published",
   },
   {
+    id: "inhaled-sedation-manuscript",
+    studyId: "inhaled-sedation-trials",
+    title:
+      "Inhaled Versus Intravenous Sedation in Mechanically Ventilated Adults in Intensive Care: A Systematic Review and Meta-Analysis of Randomized Trials",
+    authors: "Figueiredo FC, et al",
+    year: 2026,
+    stage: "In preparation",
+    methods: "Systematic review and meta-analysis of randomized trials",
+    registration: "PROSPERO CRD420261548149",
+    status: "published",
+  },
+  {
     id: "htk-cardioplegia-manuscript",
     studyId: "htk-cardioplegia",
     title:
@@ -294,12 +316,26 @@ export const researchOutputs: ResearchOutput[] = [
     authors:
       "Figueiredo FC, Machado A, Marques MEG, Saffi M, Pinheiro LF, Menezes CRB, Sousa L, Sampaio GM",
     year: 2026,
-    stage: "Under review",
+    stage: "In preparation",
     methods: "Systematic review and meta-analysis",
     registration: "PROSPERO CRD420261416550",
     status: "published",
   },
   {
+    id: "remimazolam-network-manuscript",
+    studyId: "remimazolam-network",
+    title:
+      "Remimazolam as a Novel Sedative Agent in Adult Intensive Care Units: A Systematic Review and Network Meta-Analysis",
+    authors: "Figueiredo FC, et al",
+    year: 2026,
+    stage: "In preparation",
+    methods: "Systematic review and network meta-analysis",
+    registration: "PROSPERO CRD420261437255",
+    status: "published",
+  },
+  {
+    // Hidden: the December 2026 CV no longer lists this manuscript and gives no
+    // new status. Publish it again only when its current stage is confirmed.
     id: "afya-medqol-manuscript",
     studyId: "afya-medqol",
     title:
@@ -308,20 +344,7 @@ export const researchOutputs: ResearchOutput[] = [
     year: 2026,
     stage: "Under review",
     methods: "Research software",
-    status: "published",
-  },
-  {
-    id: "ugib-intubation-manuscript",
-    studyId: "ugib-intubation",
-    title:
-      "Prophylactic Pre-Endoscopic Intubation in Acute Upper GI Bleeding: Systematic Review & Meta-Analysis",
-    authors: "Figueiredo FC, et al",
-    year: 2026,
-    stage: "Under review",
-    journal: "Anaesthesia Critical Care & Pain Medicine",
-    methods: "Systematic review and meta-analysis",
-    registration: "PROSPERO CRD420261492790",
-    status: "published",
+    status: "draft",
   },
 ];
 
@@ -330,12 +353,13 @@ export const presentations: Presentation[] = [
     id: "htk-aha-2026",
     studyId: "htk-cardioplegia",
     title:
-      "Histidine-Tryptophan-Ketoglutarate (HTK/Custodiol) Cardioplegia Versus Cardioplegia for Myocardial Protection in Adult Valve Surgery: A Systematic Review and Meta-Analysis",
-    authors: researchOutputs.find((o) => o.studyId === "htk-cardioplegia")!
-      .authors,
+      "Clinical and Surgical Outcomes of Histidine-Tryptophan-Ketoglutarate versus Blood Cardioplegia in Valvular Surgery: A Systematic Review and Meta-Analysis",
+    authors: "Figueiredo FC, et al",
     year: 2026,
     venue: "American Heart Association Scientific Sessions",
-    format: "Accepted digital poster",
+    format: "Poster · Published abstract",
+    citation: "Circulation. 2026;154(Suppl 1):A15579",
+    doi: "10.1161/circ.154.suppl_1.15579",
     status: "published",
   },
   {
@@ -346,7 +370,7 @@ export const presentations: Presentation[] = [
     authors: "Figueiredo FC, et al",
     year: 2026,
     venue: "Congress of Neurological Surgeons Annual Meeting",
-    format: "Accepted digital poster",
+    format: "Digital poster",
     status: "published",
   },
   {
@@ -372,7 +396,7 @@ export const presentations: Presentation[] = [
   },
 ];
 
-export const acceptedAbstracts: Presentation[] = [
+const sccm2027: Pick<Presentation, "id" | "studyId" | "title" | "authors">[] = [
   {
     id: "remimazolam-soc-sccm",
     studyId: "remimazolam-soc",
@@ -381,6 +405,7 @@ export const acceptedAbstracts: Presentation[] = [
     authors: "Figueiredo FC, et al.",
   },
   {
+    // The source CV gives no byline for this abstract. Keep it absent.
     id: "remimazolam-propofol-sccm",
     studyId: "remimazolam-propofol",
     title:
@@ -423,15 +448,31 @@ export const acceptedAbstracts: Presentation[] = [
     authors:
       "Pivetta HB, Costa JVG, Massoud RO, Mendes RG, Alles I, Fonseca LG, Forte DN, Pimenta GP, Figueiredo FC",
   },
-].map((item) => ({
-  ...item,
-  year: 2027,
-  venue: "SCCM Critical Care Congress",
-  format: "Accepted for presentation",
-  status: "published",
-}));
+];
 
-// Retained study; the current selective CV does not resolve its conference submission.
+export const acceptedAbstracts: Presentation[] = [
+  {
+    id: "inhaled-sedation-ats",
+    studyId: "inhaled-sedation-mortality",
+    title:
+      "Inhaled Versus Intravenous Sedation Mortality in Mechanically Ventilated Adults Within Intensive Care Units: A Meta-Analysis With Trial Sequential Analysis.",
+    authors: "Figueiredo FC, et al.",
+    year: 2027,
+    venue: "ATS International Conference",
+    when: "New Orleans, LA, May 2027",
+    format: "Accepted poster presentation",
+    status: "published",
+  },
+  ...sccm2027.map((item) => ({
+    ...item,
+    year: 2027,
+    venue: "SCCM Critical Care Congress",
+    format: "Accepted for presentation" as const,
+    status: "published" as const,
+  })),
+];
+
+// Retained project from the September source. The December CV does not list it.
 export const additionalStudies = [
   {
     id: "cerebral-autoregulation",
@@ -450,7 +491,9 @@ export const projects: ProjectCaseStudy[] = [
     problem:
       "Medical students often track cases, notes, and rotation-specific learning across fragmented tools, creating avoidable friction during already demanding clinical placements.",
     direction:
-      "Clinia centralizes those workflows in a restrained web application designed around the practical routines of Brazilian medical internship rotations.",
+      "Clinia centralizes those workflows in a web application designed around the practical routines of Brazilian medical internship rotations.",
+    highlight:
+      "About 200 users across multiple Brazilian medical schools (December 2026 CV).",
     role: "My work spans the clinical workflow, product structure, and software implementation.",
     limitation:
       "Educational workflow software. It is not a clinical record system and is not intended to guide patient-care decisions.",
@@ -509,31 +552,32 @@ export const skillGroups = [
   {
     label: "Research",
     items: [
-      "Protocol and question development",
-      "Systematic reviews",
+      "Systematic reviews and protocol development",
       "Pairwise and network meta-analysis",
+      "Trial sequential analysis",
       "Screening and data extraction",
-      "Risk-of-bias assessment",
-      "GRADE",
-      "Statistical analysis in R",
-      "Manuscript drafting and project coordination",
+      "Risk-of-bias assessment and GRADE",
+      "Biostatistics",
       "REDCap",
       "Patient recruitment and informed consent",
       "Biobanking",
     ],
   },
   {
-    label: "Computational",
+    label: "Data and programming",
     items: [
-      "Git — proficient",
-      "Python, SQL, pandas, and scikit-learn — working knowledge",
+      "R",
+      "Python (pandas, scikit-learn)",
+      "SQL",
+      "Git",
+      "MIMIC-IV and eICU-CRD critical care databases",
     ],
   },
   {
     label: "Languages",
     items: [
       "Portuguese — native",
-      "English — C2",
+      "English — C2 (TOEFL 110)",
       "French — B1",
       "Spanish — B1",
     ],

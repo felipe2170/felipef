@@ -1,32 +1,46 @@
 "use client";
-import { ArrowIcon } from "@/components/arrow-icon";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
-import type { Locale, ResearchRecord } from "@/lib/research";
+import { ArrowIcon } from "@/components/arrow-icon";
+import { Authors } from "@/components/authors";
+import {
+  groupTitles,
+  recordGroups,
+  type Locale,
+  type ResearchRecord,
+} from "@/lib/research-records";
+
 const filters = [
   "all",
-  "studies",
   "manuscripts",
   "accepted",
   "presented",
+  "studies",
 ] as const;
 type Filter = (typeof filters)[number];
-const labels = {
-  en: [
-    "All work",
-    "Studies",
-    "Manuscripts",
-    "Accepted conference outputs",
-    "Past presentations",
-  ],
-  "pt-BR": [
-    "Todos os trabalhos",
-    "Estudos",
-    "Manuscritos",
-    "Trabalhos aceitos em congressos",
-    "Apresentações realizadas",
-  ],
+const labels: Record<Locale, Record<Filter, string>> = {
+  en: {
+    all: "All work",
+    manuscripts: "Manuscripts",
+    accepted: "Accepted for 2027",
+    presented: "Abstracts and posters",
+    studies: "Ongoing studies",
+  },
+  "pt-BR": {
+    all: "Todos os trabalhos",
+    manuscripts: "Manuscritos",
+    accepted: "Aceitos para 2027",
+    presented: "Resumos e pôsteres",
+    studies: "Estudos em andamento",
+  },
 };
+const normalize = (text: string) =>
+  text
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .toLowerCase();
+
 export function ResearchExplorer({
   records,
   locale = "en",
@@ -59,21 +73,20 @@ export function ResearchExplorer({
     window.history[replace ? "replaceState" : "pushState"]({}, "", url);
     window.dispatchEvent(new Event("research-query-change"));
   }
-  const visible = records.filter(
-    (r) =>
-      (filter === "all" || r.kind === filter) &&
-      `${r.title} ${r.authors ?? ""} ${r.detail} ${r.registration ?? ""} ${r.stage} ${r.tags}`
-        .normalize("NFD")
-        .replace(/\p{Diacritic}/gu, "")
-        .toLowerCase()
-        .includes(
-          query
-            .trim()
-            .normalize("NFD")
-            .replace(/\p{Diacritic}/gu, "")
-            .toLowerCase(),
-        ),
+  const matching = records.filter((r) =>
+    normalize(
+      `${r.title} ${r.authors ?? ""} ${r.detail} ${r.registration ?? ""} ${r.stage} ${r.tags}`,
+    ).includes(normalize(query.trim())),
   );
+  const count = (f: Filter) =>
+    f === "all" ? matching.length : matching.filter((r) => r.kind === f).length;
+  const visible = matching.filter((r) => filter === "all" || r.kind === filter);
+  const groups = recordGroups
+    .map((group) => ({
+      group,
+      items: visible.filter((r) => r.group === group),
+    }))
+    .filter(({ items }) => items.length > 0);
   return (
     <div className="research-explorer">
       <div className="research-toolbar">
@@ -84,8 +97,8 @@ export function ResearchExplorer({
             value={query}
             onChange={(e) => update(e.target.value, filter, true)}
             placeholder={t(
-              "Topic, author or registration…",
-              "Tema, autor ou registro…",
+              "Topic, author, or registration number",
+              "Tema, autor ou número de registro",
             )}
           />
         </label>
@@ -97,14 +110,15 @@ export function ResearchExplorer({
             "Filtrar trabalhos por tipo",
           )}
         >
-          {filters.map((f, i) => (
+          {filters.map((f) => (
             <button
               key={f}
               type="button"
               aria-pressed={filter === f}
               onClick={() => update(query, f)}
             >
-              {labels[locale][i]}
+              {labels[locale][f]}{" "}
+              <span className="research-filters__count">{count(f)}</span>
             </button>
           ))}
         </div>
@@ -112,60 +126,59 @@ export function ResearchExplorer({
       <div className="research-results-meta">
         <p role="status" aria-atomic="true">
           {visible.length}{" "}
-          {t(
-            visible.length === 1
-              ? "record · studies and outputs"
-              : "records · studies and outputs",
-            visible.length === 1
-              ? "registro · estudos e produtos de pesquisa"
-              : "registros · estudos e produtos de pesquisa",
-          )}
+          {visible.length === 1
+            ? t("record", "registro")
+            : t("records", "registros")}
         </p>
         {(query || filter !== "all") && (
           <button type="button" onClick={() => update("", "all")}>
-            {t("Clear filters", "Limpar filtros")} <ArrowIcon />
+            {t("Clear filters", "Limpar filtros")}
           </button>
         )}
       </div>
-      {visible.length ? (
-        <ol className="research-records">
-          {visible.map((r, i) => (
-            <li key={r.id} id={`record-${r.id}`}>
-              <span className="research-record__number">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <div>
-                <div className="record-topline">
-                  <span className="status-tag">{r.stage}</span>
-                  {r.year && <span>{r.year}</span>}
-                  <span>{labels[locale][filters.indexOf(r.kind)]}</span>
-                </div>
-                <h3 lang={r.kind === "studies" ? locale : "en"}>
-                  <a
-                    href={`#record-${r.id}`}
-                    aria-label={t("Link to: ", "Link para: ") + r.title}
-                  >
-                    {r.title}
-                  </a>
-                </h3>
-                {r.authors && (
-                  <p className="record-authors">
-                    {r.authors.replace(/\.$/, "")}.
+      {groups.length ? (
+        groups.map(({ group, items }) => (
+          <section
+            className="research-group"
+            key={group}
+            id={group === "studies" ? "primary-studies" : `group-${group}`}
+            aria-labelledby={`heading-${group}`}
+          >
+            <h3 id={`heading-${group}`}>{groupTitles[group][locale]}</h3>
+            <ul className="research-records">
+              {items.map((r) => (
+                <li key={r.id} id={`record-${r.id}`}>
+                  <h4 lang="en">
+                    {r.path ? (
+                      <Link
+                        href={r.path}
+                        hrefLang={locale === "en" ? undefined : "en"}
+                      >
+                        {r.title}
+                      </Link>
+                    ) : (
+                      r.title
+                    )}
+                  </h4>
+                  {r.authors && <Authors names={r.authors} />}
+                  <p className="record-meta">
+                    <span className="status-tag">{r.stage}</span>
+                    {r.detail && <span>{r.detail}</span>}
+                    {r.url && (
+                      <a href={r.url}>
+                        {r.registration}
+                        <ArrowIcon direction="diagonal" inline />
+                      </a>
+                    )}
                   </p>
-                )}
-                <p>{r.detail}</p>
-                {r.url && (
-                  <a className="text-link" href={r.url}>
-                    {r.registration} <ArrowIcon />
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
       ) : (
         <div className="research-empty">
-          <h3>{t("No matching work.", "Nenhum trabalho encontrado.")}</h3>
+          <h3>{t("No matching work", "Nenhum trabalho encontrado")}</h3>
           <p>
             {t(
               "Try a broader topic or clear the filters.",

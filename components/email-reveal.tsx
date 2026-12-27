@@ -1,7 +1,5 @@
 "use client";
 
-import { ArrowIcon } from "./arrow-icon";
-
 import { useEffect, useRef, useState } from "react";
 const mailbox = [
   102, 101, 108, 105, 105, 112, 101, 46, 102, 105, 103, 117, 101, 105, 114, 101,
@@ -52,16 +50,15 @@ export function EmailReveal({ locale = "en" }: { locale?: "en" | "pt-BR" }) {
           type="button"
           onClick={() => setRevealed(true)}
         >
-          {t("Reveal email address", "Mostrar endereço de email")}{" "}
-          <ArrowIcon direction="diagonal" />
+          {t("Reveal email address", "Mostrar endereço de email")}
         </button>
       )}
       <p role="status">
         {copyStatus ||
           (revealed
             ? t(
-                "Use a clear subject line and include relevant context or links.",
-                "Use um assunto claro e inclua o contexto ou links relevantes.",
+                "Your email application opens when you select the address.",
+                "O aplicativo de email abre quando você seleciona o endereço.",
               )
             : "")}
       </p>
