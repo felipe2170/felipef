@@ -21,7 +21,10 @@ const routes = [
   "/pt-br/projects",
   "/pt-br/cv",
   "/pt-br/contact",
+  "/research/inhaled-vs-intravenous-sedation-icu",
+  "/research/opioid-stewardship-orthopedic-surgery",
   "/blog",
+  "/blog/inhaled-vs-iv-sedation-icu",
   "/blog/clinical-prediction-begins-with-the-clock",
   "/blog/building-tools-for-the-work-of-learning",
   "/blog/evidence-synthesis-should-begin-with-the-question",
@@ -45,7 +48,15 @@ for (const mode of ["light", "dark"]) {
   });
   for (const route of mode === "light"
     ? routes
-    : ["/", "/research", "/projects", "/contact", "/pt-br/cv"]) {
+    : [
+        "/",
+        "/research",
+        "/research/inhaled-vs-intravenous-sedation-icu",
+        "/projects",
+        "/contact",
+        "/pt-br/cv",
+        "/blog/inhaled-vs-iv-sedation-icu",
+      ]) {
     const response = await page.goto(origin + route);
     await page.evaluate(() => document.fonts.ready);
     await page.locator("h1").waitFor();

@@ -17,6 +17,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/notes/:path*", destination: "/blog/:path*", permanent: true },
+      {
+        source: "/images/felipe-portrait.jpg",
+        destination: "/images/felipe-de-carvalho-figueiredo-md.jpg",
+        permanent: true,
+      },
     ];
   },
   async headers() {

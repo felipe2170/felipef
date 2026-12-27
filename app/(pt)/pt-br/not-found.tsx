@@ -1,13 +1,22 @@
 import Link from "next/link";
+import { ArrowIcon } from "@/components/arrow-icon";
+
 export default function NotFound() {
   return (
     <section className="not-found page-frame">
-      <p className="eyebrow">404 · Página não encontrada</p>
-      <h1>Esta página não faz parte do perfil atual.</h1>
-      <p>O endereço pode ter mudado.</p>
-      <Link className="text-link" href="/pt-br">
-        Voltar ao perfil
-      </Link>
+      <h1>Página não encontrada</h1>
+      <p>O endereço pode ter mudado. Estas páginas podem ajudar:</p>
+      <div className="hero-actions">
+        <Link className="button-link" href="/pt-br">
+          Início <ArrowIcon />
+        </Link>
+        <Link className="text-link" href="/pt-br/research">
+          Pesquisa <ArrowIcon />
+        </Link>
+        <Link className="text-link" href="/pt-br/cv">
+          Currículo <ArrowIcon />
+        </Link>
+      </div>
     </section>
   );
 }

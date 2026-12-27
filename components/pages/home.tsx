@@ -1,60 +1,98 @@
-import { ArrowIcon } from "@/components/arrow-icon";
 import Image from "next/image";
 import Link from "next/link";
-import { getAllBlogPosts, formatBlogDate } from "@/lib/blog";
-import { cvDownloads, siteProfile, acceptedAbstracts } from "@/lib/site";
-import { localizedPath, type Locale } from "@/lib/research";
-import { JsonLd } from "@/components/json-ld";
+import { ArrowIcon } from "@/components/arrow-icon";
 import { CliniaWalkthrough } from "@/components/clinia-walkthrough";
-import { SelectedCases, Invitation } from "./shared";
+import { JsonLd } from "@/components/json-ld";
+import { formatBlogDate, getAllBlogPosts } from "@/lib/blog";
+import { localizedPath, researchTotals, type Locale } from "@/lib/research";
+import { portraitPath } from "@/lib/seo";
+import { cvDownloads, siteProfile } from "@/lib/site";
+import { person, personId, website, websiteId } from "@/lib/structured-data";
+import { Invitation, SelectedCases } from "./shared";
+
 export async function Home({ locale = "en" }: { locale?: Locale }) {
   const t = (en: string, pt: string) => (locale === "en" ? en : pt);
   const path = (p: string) => localizedPath(p, locale);
-  const posts = await getAllBlogPosts();
+  const posts = (await getAllBlogPosts()).slice(0, 3);
+  const url = siteProfile.url + path("/").replace(/\/$/, "");
+  const totals = researchTotals;
+  const library = (type: string) =>
+    `${path("/research")}?type=${type}#research-library`;
+  const facts = [
+    {
+      value: totals.accepted,
+      label: t(
+        "abstracts accepted for 2027 congresses",
+        "resumos aceitos em congressos de 2027",
+      ),
+      detail: `SCCM ${totals.acceptedSccm} · ATS ${totals.acceptedAts}`,
+      href: library("accepted"),
+    },
+    {
+      value: totals.underReview,
+      label: t("manuscripts under review", "manuscritos em avaliação"),
+      detail: t("Systematic reviews", "Revisões sistemáticas"),
+      href: library("manuscripts"),
+    },
+    {
+      value: totals.registeredReviews,
+      label: t(
+        "reviews registered in PROSPERO",
+        "revisões registradas no PROSPERO",
+      ),
+      detail: t("Protocols are public", "Protocolos públicos"),
+      href: library("manuscripts"),
+    },
+    {
+      value: totals.publishedAbstracts,
+      label: t(
+        "abstract published in Circulation",
+        "resumo publicado na Circulation",
+      ),
+      detail: t("Supplement, AHA 2026", "Suplemento, AHA 2026"),
+      href: library("presented"),
+    },
+  ];
   return (
     <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "ProfilePage",
-          url: siteProfile.url + path("/").replace(/\/$/, ""),
-          inLanguage: locale,
-          dateModified: siteProfile.updatedAt,
-          mainEntity: {
-            "@type": "Person",
-            name: siteProfile.name,
-            url: siteProfile.url,
-            description: siteProfile.description,
-            affiliation: {
-              "@type": "CollegeOrUniversity",
-              name: siteProfile.affiliation.name,
+          "@graph": [
+            {
+              "@type": "ProfilePage",
+              "@id": `${url}/#profile`,
+              url,
+              name: `${siteProfile.name}, ${siteProfile.credential}`,
+              inLanguage: locale,
+              dateModified: siteProfile.updatedAt,
+              isPartOf: { "@id": websiteId },
+              mainEntity: { "@id": personId },
             },
-            sameAs: Object.values(siteProfile.links),
-          },
+            person,
+            website,
+          ],
         }}
       />
       <div className="page-frame">
         <section className="portrait-hero">
           <div className="hero-copy">
             <p className="eyebrow">
-              <span className="status-dot" />
-              {t("M.D. candidate · UFMG", "Estudante de medicina · UFMG")}
+              {t("MD · UFMG, Brazil", "Medicina · UFMG")}
             </p>
             <h1>
-              Felipe C.
-              <br />
-              <em>Figueiredo.</em>
+              Felipe de Carvalho <span>Figueiredo</span>
             </h1>
             <p className="hero-direction">
               {t(
-                "Clinical questions. Careful evidence. Useful tools.",
-                "Perguntas clínicas. Evidências. Ferramentas úteis.",
+                "Anesthesiology, critical care evidence, and clinical AI.",
+                "Anestesiologia, evidências em terapia intensiva e IA clínica.",
               )}
             </p>
             <p className="hero-description">
               {t(
-                "I’m a final-year medical student working across anesthesiology, evidence synthesis, and software for medical learning.",
-                "Estou no último ano de medicina, desenvolvendo meu trabalho em anestesiologia, síntese de evidências e software para o aprendizado médico.",
+                "I conduct systematic reviews and meta-analyses in perioperative and critical care, develop clinical AI at Afya, and build software for medical learning.",
+                "Conduzo revisões sistemáticas e metanálises em medicina perioperatória e terapia intensiva, desenvolvo IA clínica na Afya e crio software para o aprendizado médico.",
               )}
             </p>
             <div className="hero-actions">
@@ -62,172 +100,145 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
                 {t("View research", "Ver pesquisa")} <ArrowIcon />
               </Link>
               <a className="text-link" href={cvDownloads.pdf} download>
-                {t("Download CV", "Baixar CV")} (PDF
-                {locale === "pt-BR" ? " · inglês" : ""}){" "}
+                {t("Download CV (PDF)", "Baixar CV (PDF, em inglês)")}{" "}
                 <ArrowIcon direction="down" />
               </a>
             </div>
             <p className="hero-meta">
               {t(
-                "Belo Horizonte, Brazil · Graduation expected December 2026",
-                "Belo Horizonte, Brasil · Formatura prevista para dezembro de 2026",
+                "Belo Horizonte, Brazil · Medical degree, December 2026 · USMLE Step 1: Pass",
+                "Belo Horizonte · Graduação em Medicina, dezembro de 2026 · USMLE Step 1: aprovado",
               )}
             </p>
           </div>
           <figure className="hero-portrait">
-            <div className="portrait-crop">
-              <Image
-                src="/images/felipe-portrait.jpg"
-                alt={t(
-                  "Portrait of Felipe Figueiredo",
-                  "Retrato de Felipe Figueiredo",
-                )}
-                width={1280}
-                height={1920}
-                sizes="(max-width: 600px) 112px, (max-width: 960px) 36vw, 380px"
-                priority
-              />
-            </div>
-            <figcaption>
-              <span>01 / {t("In training", "Em formação")}</span>
-              <p>
-                {t(
-                  "Medicine at UFMG. A direction in anesthesiology.",
-                  "Medicina na UFMG. Um caminho na anestesiologia.",
-                )}
-              </p>
-            </figcaption>
+            <Image
+              src={portraitPath}
+              alt={t(
+                "Portrait of Felipe de Carvalho Figueiredo",
+                "Retrato de Felipe de Carvalho Figueiredo",
+              )}
+              width={780}
+              height={975}
+              sizes="(max-width: 600px) 104px, (max-width: 960px) 32vw, 360px"
+              priority
+            />
           </figure>
+        </section>
+        <section
+          className="research-facts"
+          aria-label={t("Research in numbers", "Pesquisa em números")}
+        >
+          <ul>
+            {facts.map((fact) => (
+              <li key={fact.label}>
+                <Link href={fact.href}>
+                  <strong>{fact.value}</strong>
+                  <span>{fact.label}</span>
+                </Link>
+                <small>{fact.detail}</small>
+              </li>
+            ))}
+          </ul>
         </section>
         <section className="section-block selected-research">
           <div className="section-title-row">
-            <div>
-              <p className="eyebrow">
-                01 / {t("Selected research", "Pesquisa selecionada")}
-              </p>
-              <h2>
-                {t(
-                  "Questions I’m working on.",
-                  "Perguntas em que estou trabalhando.",
-                )}
-              </h2>
-            </div>
+            <h2>
+              {t(
+                "Selected research questions",
+                "Perguntas de pesquisa selecionadas",
+              )}
+            </h2>
             <Link className="text-link" href={path("/research")}>
               {t("All research", "Todos os trabalhos")} <ArrowIcon />
             </Link>
           </div>
-          <SelectedCases locale={locale} compact />
-          <p className="research-update">
-            {t(
-              `${acceptedAbstracts.filter((o) => o.status === "published").length} abstracts accepted for presentation at SCCM Critical Care Congress 2027.`,
-              `${acceptedAbstracts.filter((o) => o.status === "published").length} resumos aceitos para apresentação no SCCM Critical Care Congress 2027.`,
-            )}{" "}
-            <Link href={path("/research") + "?type=accepted#research-library"}>
-              {t("View conference work", "Ver trabalhos de congresso")}{" "}
-              <ArrowIcon />
+          <SelectedCases locale={locale} />
+        </section>
+        <section className="section-block">
+          <div className="section-title-row">
+            <h2>
+              {t("Training and current work", "Formação e atuação atual")}
+            </h2>
+            <Link className="text-link" href={path("/about")}>
+              {t("Background", "Trajetória")} <ArrowIcon />
             </Link>
-          </p>
+          </div>
+          <div className="trajectory">
+            <article>
+              <span>
+                {t("January 2026 to present", "Janeiro de 2026 até hoje")}
+              </span>
+              <h3>Afya</h3>
+              <p>
+                {t(
+                  "Assistant Editor and Healthcare Consultant. I contribute to the technical development of a clinical-AI tool that physicians use as an evidence source at the bedside.",
+                  "Editor assistente e consultor em saúde. Participo do desenvolvimento técnico de uma ferramenta de IA clínica que médicos usam como fonte de evidências à beira do leito.",
+                )}
+              </p>
+            </article>
+            <article>
+              <span>{t("December 2026", "Dezembro de 2026")}</span>
+              <h3>UFMG</h3>
+              <p>
+                {t(
+                  "Medical degree, Universidade Federal de Minas Gerais, Belo Horizonte.",
+                  "Graduação em Medicina, Universidade Federal de Minas Gerais, Belo Horizonte.",
+                )}
+              </p>
+            </article>
+            <article>
+              <span>2026</span>
+              <h3>CHU Lille</h3>
+              <p>
+                {t(
+                  "Ten-week clerkship in Burn Anesthesia and Cardiothoracic Anesthesia at Lille University Hospital, France.",
+                  "Estágio de dez semanas em anestesia para queimados e anestesia cardiotorácica no hospital universitário de Lille, França.",
+                )}
+              </p>
+            </article>
+          </div>
         </section>
         <section className="software-feature section-block">
           <div>
-            <p className="eyebrow">02 / Software</p>
             <h2>
               {t(
-                "A place for the work of learning.",
-                "Um lugar para organizar o aprendizado.",
+                "Clinia, a workspace for clinical rotations",
+                "Clinia, um espaço para o internato",
               )}
             </h2>
             <p>
               {t(
-                "I built Clinia around a practical part of medical training: keeping clinical learning notes and case logs organized across internship rotations.",
-                "Desenvolvi o Clinia para uma necessidade prática da formação médica: organizar anotações de aprendizado clínico e registros de casos ao longo do internato.",
+                "I built Clinia so that medical students can keep notes and case logs together across rotations. It has about 200 users at several Brazilian medical schools.",
+                "Desenvolvi o Clinia para que estudantes de medicina reúnam anotações e registros de casos ao longo do internato. O Clinia tem cerca de 200 usuários em várias faculdades brasileiras.",
               )}
             </p>
-            <Link
-              className="text-link"
-              href={path("/projects") + "#walkthrough"}
-            >
-              {t("View the Clinia walkthrough", "Conheça o fluxo do Clinia")}{" "}
-              <ArrowIcon />
+            <Link className="text-link" href={path("/projects")}>
+              {t("About the software", "Sobre o software")} <ArrowIcon />
             </Link>
           </div>
           <CliniaWalkthrough locale={locale} />
         </section>
         <section className="section-block">
           <div className="section-title-row">
-            <div>
-              <p className="eyebrow">
-                03 / {t("A clinical foundation", "Uma base clínica")}
-              </p>
-              <h2>
-                {t(
-                  "Training, research, and practice.",
-                  "Formação, pesquisa e prática.",
-                )}
-              </h2>
-            </div>
-            <Link className="text-link" href={path("/about")}>
-              {t("My background", "Minha trajetória")} <ArrowIcon />
-            </Link>
-          </div>
-          <div className="trajectory">
-            <article>
-              <span>2026</span>
-              <h3>CHU Lille</h3>
-              <p>
-                {t(
-                  "Completed a 10-week clerkship in Burn Anesthesia and Cardiothoracic Anesthesia.",
-                  "Estágio clínico de 10 semanas concluído em anestesia para queimados e anestesia cardiotorácica.",
-                )}
-              </p>
-            </article>
-            <article>
-              <span>{t("January 2026–present", "Janeiro de 2026–atual")}</span>
-              <h3>Afya</h3>
-              <p>
-                {t(
-                  "Assistant Editor and Healthcare Consultant. Educational writing, language-model quality control, and clinical-AI development.",
-                  "Editor assistente e consultor em saúde. Conteúdo educacional, controle de qualidade de modelo de linguagem e desenvolvimento de IA clínica.",
-                )}
-              </p>
-            </article>
-            <article>
-              <span>
-                {t("Expected December 2026", "Previsão: dezembro de 2026")}
-              </span>
-              <h3>UFMG</h3>
-              <p>
-                {t(
-                  "Final-year medical student at the Federal University of Minas Gerais.",
-                  "Estudante do último ano de medicina na Universidade Federal de Minas Gerais.",
-                )}
-              </p>
-            </article>
-          </div>
-        </section>
-        <section className="section-block">
-          <div className="section-title-row">
-            <div>
-              <p className="eyebrow">04 / {t("Writing", "Textos em inglês")}</p>
-              <h2>
-                {t("Notes from the work.", "Reflexões a partir do trabalho.")}
-              </h2>
-            </div>
-            <Link className="text-link" href="/blog">
-              {t("All writing", "Todos os textos (inglês)")} <ArrowIcon />
+            <h2>{t("Writing", "Textos em inglês")}</h2>
+            <Link className="text-link" href="/blog" hrefLang="en">
+              {t("All writing", "Todos os textos")} <ArrowIcon />
             </Link>
           </div>
           <div className="writing-list">
             {posts.map((p) => (
               <article key={p.slug}>
-                <p className="eyebrow">
-                  {formatBlogDate(p.date, locale)} · {p.readingMinutes} min
+                <p className="writing-list__meta">
+                  <time dateTime={p.date}>
+                    {formatBlogDate(p.date, locale)}
+                  </time>{" "}
+                  · {p.readingMinutes} min
                 </p>
                 <h3 lang="en">
-                  <Link href={"/blog/" + p.slug}>
-                    {p.title} <ArrowIcon />
-                  </Link>
+                  <Link href={"/blog/" + p.slug}>{p.title}</Link>
                 </h3>
+                <p lang="en">{p.summary}</p>
               </article>
             ))}
           </div>

@@ -29,13 +29,15 @@ PREVIEW_URL=http://127.0.0.1:3001 SCREENSHOT_DIR=/tmp/felipe-preview node script
 ## Update facts and research
 
 - `lib/site.ts`: professional facts, experience, manuscript and conference output records, skills, download paths. `status: "published"` means visible on the website; scholarly progress is separately represented by `stage` or `format`.
-- `lib/research.ts`: study relationships, selected cases and unified searchable records. Add a stable output `id` and `studyId`. Similar titles do not establish a shared study. Never infer presentation delivery from acceptance or publication from review.
+- `lib/studies.ts`: one page for each research question at `/research/<slug>`. Each page lists the outputs, a short context, and published evidence by other groups with DOI links. Do not put your own unpublished results here: congress policies can forbid it before the presentation. Keep each slug stable after publication.
+- `lib/research.ts`: study relationships, selected cases and unified searchable records (types and group names are in `lib/research-records.ts`). Add a stable output `id` and `studyId`. Similar titles do not establish a shared study. Never infer presentation delivery from acceptance or publication from review.
 - `lib/history.ts`: Portuguese experience translations. Keep the language pair aligned with the same source records.
+- `lib/page-info.ts`, `lib/seo.ts`, `lib/structured-data.ts`: page titles and descriptions, metadata, and the schema.org Person, WebSite and breadcrumb data. Every structured statement must also be visible on the site.
 - `lib/locale.ts`: shared route and status translations. Essential page compositions live in `components/pages`; both languages render the same templates. `app/(en)` and `app/(pt)` provide static document languages without changing established URLs.
 - Counts come from records. A library record can be a study or an output; it is not necessarily a publication. Keep incomplete bylines absent rather than inventing them.
 - Preserve exact citation titles and author order. Concise selected-case headings are summaries. Specific contributions require evidence beyond author position.
 
-The source for the October update is the actual user-supplied `FelipeCVLatest.docx`, modified October 21, 2026. Earlier ongoing studies and general research experience are retained from the September source without inventing new stages. The single current [implementation record](docs/implementation-2026-10.md) contains reconciliation, review findings and verification limits. Historical September records remain historical.
+The source for the current data is the user-supplied `Felipe_Figueiredo_CV_1.docx` (December 2026). The [December implementation record](docs/implementation-2026-12.md) lists the changes, the decisions, and the open points. Earlier records remain historical.
 
 ## Replace the CV
 
@@ -51,9 +53,17 @@ The script requires python-docx, ReportLab and DejaVu fonts. It deliberately sto
 
 ## Writing and assets
 
-The three existing article slugs live in `content/blog/*.md`. Preserve original `date`; use optional `updated` for substantive revisions. Required frontmatter is `title`, `summary` (30+ characters), and ISO `date`; `language` defaults to `en`, `status` defaults to `published`. Draft posts are omitted from routes and sitemap. Legacy `/notes` paths redirect permanently to `/blog` through `next.config.ts`.
+Articles live in `content/blog/*.md`. The site calls the section "Writing"; the URLs stay at `/blog`. Preserve the original `date`; use optional `updated` for substantive revisions. Required frontmatter is `title`, `summary` (30+ characters), and ISO `date`; `language` defaults to `en`, `status` defaults to `published`. Optional `study` links the article to a page in `lib/studies.ts`, and `image` names a PNG or JPG for structured data. Draft posts are omitted from routes and sitemap. Legacy `/notes` paths redirect permanently to `/blog` through `next.config.ts`.
 
-The portrait is the existing real asset, displayed in a crop that excludes lower-chest credential wording. Clinia's workflow is explicitly illustrative and contains synthetic entries; it is not a running product screenshot. The prediction timing diagram is a synthetic teaching example, not a study result.
+The figure in the sedation article is generated from the published estimates. After a change to the numbers, run:
+
+```bash
+node scripts/render-sedation-figure.mjs
+```
+
+The logo is an upright "ff" from Cormorant Garamond, drawn as a path in `components/monogram.tsx`. `public/icon.svg`, `favicon.ico`, `apple-touch-icon.png` and `icon-*.png` use the same path. The social image (`components/social-image.tsx`) uses a static subset of the font in `assets/fonts`, with its OFL license.
+
+The public portrait is a crop of `docs/source/felipe-portrait-original.jpg` that excludes the lower-chest credential wording. Clinia's workflow is explicitly illustrative and contains synthetic entries; it is not a running product screenshot. The prediction timing diagram is a synthetic teaching example, not a study result.
 
 ## Deployment boundary
 

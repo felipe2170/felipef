@@ -1,57 +1,71 @@
 #!/usr/bin/env python3
-"""Render the authoritative bundled DOCX to PDF without rewriting its content.
-Requires python-docx and reportlab; run from the repository root.
+"""Export the bundled DOCX to PDF, keeping the layout of the source document.
+
+LibreOffice does the conversion; pypdf only sets the document metadata. The
+script fails if any source text is missing from the PDF, then records both
+checksums in docs/cv-assets.json. Requires LibreOffice, python-docx and pypdf.
+Run from any directory: python scripts/render-cv.py
 """
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
-from xml.sax.saxutils import escape
+
 from docx import Document
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
-from reportlab.lib.pagesizes import A4
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+from pypdf import PdfReader, PdfWriter
 
 root = Path(__file__).resolve().parent.parent
-source = root / 'public/cv/Felipe_de_Carvalho_Figueiredo_CV.docx'
-target = source.with_suffix('.pdf')
-font_dir = Path('/usr/share/fonts/truetype/dejavu')
-for name, file in [('Body', 'DejaVuSans.ttf'), ('BodyBold', 'DejaVuSans-Bold.ttf'), ('Display', 'DejaVuSerif.ttf')]:
-    pdfmetrics.registerFont(TTFont(name, str(font_dir / file)))
-ink = colors.HexColor('#20372d')
-body = ParagraphStyle('body', fontName='Body', fontSize=9, leading=12.5, textColor=ink, spaceAfter=7, alignment=TA_LEFT)
-heading = ParagraphStyle('heading', parent=body, fontName='BodyBold', fontSize=9, leading=12, spaceBefore=15, spaceAfter=8, keepWithNext=True, textColor=colors.HexColor('#315f4d'))
-name = ParagraphStyle('name', parent=body, fontName='Display', fontSize=24, leading=29, spaceAfter=10, keepWithNext=True)
-contact = ParagraphStyle('contact', parent=body, fontSize=8, leading=12, spaceAfter=14)
-role = ParagraphStyle('role', parent=body, fontName='BodyBold', spaceBefore=5, keepWithNext=True)
-headings = {'EDUCATION','CLINICAL EXPERIENCE','RESEARCH EXPERIENCE','ONGOING PRIMARY RESEARCH','MANUSCRIPTS','ACCEPTED ABSTRACTS AND POSTER PRESENTATIONS','SUBMITTED ABSTRACTS','OPEN-SOURCE TOOL','TEACHING AND SERVICE','SKILLS','MANUSCRIPTS UNDER REVIEW','ABSTRACTS ACCEPTED FOR PRESENTATION','ABSTRACTS & POSTER PRESENTATIONS','OPEN-SOURCE TOOLS','TEACHING, SERVICE & INNOVATION'}
+source = root / "public/cv/Felipe_de_Carvalho_Figueiredo_CV.docx"
+target = source.with_suffix(".pdf")
+manifest = root / "docs/cv-assets.json"
 
-def footer(canvas, doc):
-    canvas.saveState()
-    canvas.setStrokeColor(colors.HexColor('#cbd3c7'))
-    canvas.line(45, 37, A4[0]-45, 37)
-    canvas.setFont('Body', 7)
-    canvas.setFillColor(colors.HexColor('#526059'))
-    canvas.drawString(45, 25, 'Felipe C. Figueiredo | October 21, 2026 CV')
-    canvas.drawRightString(A4[0]-45, 25, str(doc.page))
-    canvas.restoreState()
+office = shutil.which("soffice") or shutil.which("libreoffice")
+if not office:
+    sys.exit("LibreOffice (soffice) is required.")
 
-class WholeParagraph(Paragraph):
-    def split(self, availWidth, availHeight):
-        return []
+options = '{"UseTaggedPDF":{"type":"boolean","value":"true"}}'
+with tempfile.TemporaryDirectory() as tmp:
+    subprocess.run(
+        [office, f"-env:UserInstallation=file://{tmp}/profile", "--headless",
+         "--convert-to", f"pdf:writer_pdf_Export:{options}",
+         "--outdir", tmp, str(source)],
+        check=True, stdout=subprocess.DEVNULL,
+    )
+    writer = PdfWriter(clone_from=str(Path(tmp) / target.name))
+writer.add_metadata({
+    "/Title": "Felipe C. Figueiredo, MD: Curriculum Vitae",
+    "/Author": "Felipe de Carvalho Figueiredo",
+})
+writer.write(str(target))
 
-document=Document(source)
-if document.tables or document.inline_shapes:
-    raise SystemExit("CV contains tables/images. Extend the exporter before replacing the PDF.")
-story=[]
-for i, para in enumerate(document.paragraphs):
-    text=para.text.strip()
-    if not text: continue
-    style = name if i == 0 else contact if i == 1 else heading if text in headings else role if ' | ' in text and not text.startswith(('•','Research:','Computational:')) else body
-    safe=escape(text).replace('\n','<br/>').replace('\t',' &nbsp; ')
-    if text.startswith('Selected first-author'):
-        style = ParagraphStyle('intro', parent=body, keepWithNext=True)
-    story.append(WholeParagraph(safe, style))
-SimpleDocTemplate(str(target), pagesize=A4, rightMargin=45, leftMargin=45, topMargin=42, bottomMargin=50, title='Felipe C. Figueiredo — Curriculum Vitae', author='Felipe de Carvalho Figueiredo').build(story,onFirstPage=footer,onLaterPages=footer)
-print(target)
+document = Document(str(source))
+
+
+def normal(text):
+    return re.sub(r"[\s\-‐‑\u00ad]+", "", text)
+
+
+pdf_text = normal("".join(p.extract_text() for p in PdfReader(str(target)).pages))
+missing = [p.text for p in document.paragraphs if normal(p.text) not in pdf_text]
+if missing:
+    sys.exit("Text missing from the PDF:\n" + "\n".join(missing))
+
+record = {
+    "sourceModified": document.core_properties.modified.strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "docxCopiedByteForByte": True,
+    "pdfExport": "LibreOffice (scripts/render-cv.py)",
+    "pdfTextParity": True,
+    "files": {
+        f.name: {
+            "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
+            "bytes": f.stat().st_size,
+        }
+        for f in (source, target)
+    },
+}
+manifest.write_text(json.dumps(record, indent=2) + "\n")
+print(f"{target}: {len(writer.pages)} pages, all {len(document.paragraphs)} paragraphs present")

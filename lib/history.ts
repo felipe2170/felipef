@@ -8,13 +8,16 @@ import {
 import type { Locale } from "./research";
 const translations = [
   {
-    title: "Formação médica",
-    institution: "Universidade Federal de Minas Gerais",
+    title: "Graduação em Medicina (M.D.)",
+    institution: "Universidade Federal de Minas Gerais (UFMG)",
     place: "Belo Horizonte, Brasil",
-    period: "Conclusão prevista: dez. 2026",
+    period: "Dez. 2026",
     description:
-      "Último ano de medicina, com interesse principal em anestesiologia, medicina perioperatória e cuidado ao paciente crítico.",
-    details: ["GPA: 3,73/4,0.", "USMLE Step 1: aprovado em setembro de 2026."],
+      "Graduação em Medicina, com interesse principal em anestesiologia, medicina perioperatória e terapia intensiva.",
+    details: [
+      "GPA: 3,73/4,0 (avaliação WES por disciplina até o 10º período).",
+      "USMLE Step 1: aprovado (setembro de 2026).",
+    ],
   },
   {
     title: "Estágio clínico internacional",
@@ -30,7 +33,12 @@ const translations = [
     place: "Brasil",
     period: "Jan. 2026 — atual",
     description:
-      "Produção de conteúdo educacional baseado em evidências, controle de qualidade de um modelo de linguagem e contribuição ao desenvolvimento técnico de uma ferramenta de IA clínica.",
+      "Desenvolvimento de IA clínica e de conteúdo baseado em evidências para médicos e estudantes de medicina em uma das maiores plataformas digitais de educação médica da América Latina.",
+    details: [
+      "Participação no desenvolvimento técnico de uma ferramenta de IA clínica usada como fonte de evidências para decisões à beira do leito. A ferramenta atende cerca de 400 mil médicos cadastrados e 150 mil ativos por mês na América Latina.",
+      "Controle de qualidade de um modelo fundacional de linguagem.",
+      "Produção de conteúdo educacional baseado em evidências.",
+    ],
   },
   {
     title: "Assistente de pesquisa",
@@ -94,25 +102,22 @@ export function history(locale: Locale): Experience[] {
 
 const skillsPt: Record<string, string> = {
   Research: "Pesquisa",
-  Computational: "Computação",
+  "Data and programming": "Dados e programação",
   Languages: "Idiomas",
-  "Protocol and question development":
-    "Desenvolvimento de perguntas e protocolos",
-  "Systematic reviews": "Revisões sistemáticas",
+  "Systematic reviews and protocol development":
+    "Revisões sistemáticas e desenvolvimento de protocolos",
   "Pairwise and network meta-analysis": "Metanálise pareada e em rede",
+  "Trial sequential analysis": "Análise sequencial de ensaios (TSA)",
   "Screening and data extraction": "Seleção e extração de dados",
-  "Risk-of-bias assessment": "Avaliação de risco de viés",
-  "Statistical analysis in R": "Análise estatística em R",
-  "Manuscript drafting and project coordination":
-    "Redação de manuscritos e coordenação de projetos",
+  "Risk-of-bias assessment and GRADE": "Avaliação de risco de viés e GRADE",
+  Biostatistics: "Bioestatística",
   "Patient recruitment and informed consent":
     "Recrutamento e consentimento informado",
   Biobanking: "Biobanco",
-  "Git — proficient": "Git — proficiente",
-  "Python, SQL, pandas, and scikit-learn — working knowledge":
-    "Python, SQL, pandas e scikit-learn — conhecimento de trabalho",
+  "MIMIC-IV and eICU-CRD critical care databases":
+    "Bases de terapia intensiva MIMIC-IV e eICU-CRD",
   "Portuguese — native": "Português — nativo",
-  "English — C2": "Inglês — C2",
+  "English — C2 (TOEFL 110)": "Inglês — C2 (TOEFL 110)",
   "French — B1": "Francês — B1",
   "Spanish — B1": "Espanhol — B1",
 };

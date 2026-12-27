@@ -1,54 +1,58 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { publicRoutes } from "../lib/site";
+import { studyPages } from "../lib/studies";
 
-const routes = [
-  "/",
-  "/about",
-  "/research",
-  "/projects",
-  "/cv",
-  "/contact",
-  "/pt-br",
-  "/pt-br/about",
-  "/pt-br/research",
-  "/pt-br/projects",
-  "/pt-br/cv",
-  "/pt-br/contact",
-  "/blog",
+const articles = [
+  "/blog/inhaled-vs-iv-sedation-icu",
   "/blog/clinical-prediction-begins-with-the-clock",
   "/blog/building-tools-for-the-work-of-learning",
   "/blog/evidence-synthesis-should-begin-with-the-question",
 ];
+const studies = studyPages.map(({ slug }) => `/research/${slug}`);
+const core = [...publicRoutes.map((route) => route || "/"), ...articles];
+const routes = [...core, ...studies];
+/** The study pages share one template. Two of them cover its variants. */
+const audited = [
+  ...core,
+  studies[0],
+  "/research/opioid-stewardship-orthopedic-surgery",
+];
+const halves = [
+  audited.slice(0, Math.ceil(audited.length / 2)),
+  audited.slice(Math.ceil(audited.length / 2)),
+];
 
 for (const mode of ["light", "dark"] as const) {
-  for (const width of [390, 1440]) {
-    test(`${mode} ${width}px: routes, accessibility, and horizontal fit`, async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width, height: 900 });
-      await page.emulateMedia({ colorScheme: mode, reducedMotion: "reduce" });
-      const errors: string[] = [];
-      page.on("pageerror", (error) => errors.push(error.message));
-      for (const route of routes) {
-        const response = await page.goto(route);
-        expect(response?.status(), route).toBe(200);
-        await expect(page.locator("h1"), route).toHaveCount(1);
-        await page.evaluate(() => document.fonts.ready);
-        expect(
-          await page.evaluate(
-            () => document.documentElement.scrollWidth <= innerWidth,
-          ),
-          route,
-        ).toBeTruthy();
-        const a11y = await new AxeBuilder({ page }).analyze();
-        expect(
-          a11y.violations,
-          `${route}: ${JSON.stringify(a11y.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })))}`,
-        ).toEqual([]);
-      }
-      expect(errors).toEqual([]);
-    });
-  }
+  for (const width of [390, 1440])
+    for (const [part, group] of halves.entries()) {
+      test(`${mode} ${width}px: routes, accessibility, and horizontal fit (${part + 1}/2)`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.emulateMedia({ colorScheme: mode, reducedMotion: "reduce" });
+        const errors: string[] = [];
+        page.on("pageerror", (error) => errors.push(error.message));
+        for (const route of group) {
+          const response = await page.goto(route);
+          expect(response?.status(), route).toBe(200);
+          await expect(page.locator("h1"), route).toHaveCount(1);
+          await page.evaluate(() => document.fonts.ready);
+          expect(
+            await page.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+            route,
+          ).toBeTruthy();
+          const a11y = await new AxeBuilder({ page }).analyze();
+          expect(
+            a11y.violations,
+            `${route}: ${JSON.stringify(a11y.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })))}`,
+          ).toEqual([]);
+        }
+        expect(errors).toEqual([]);
+      });
+    }
 }
 
 test("research collection, combined filters, shared URLs, history, and recovery", async ({
@@ -64,33 +68,31 @@ test("research collection, combined filters, shared URLs, history, and recovery"
   await expect(
     page.locator(".research-records a[href^='https://doi.org/']"),
   ).toHaveCount(1);
-  await page.getByRole("button", { name: "Manuscripts", exact: true }).click();
+  await page.getByRole("button", { name: /^Manuscripts/ }).click();
   await expect(
-    page.getByRole("heading", { name: "No matching work." }),
+    page.getByRole("heading", { name: "No matching work" }),
   ).toBeVisible();
   await page.goBack();
   await expect(page.locator(".research-records > li")).toHaveCount(1);
   await page
     .getByRole("button", { name: "Clear filters", exact: true })
     .click();
-  await page
-    .getByRole("button", { name: "Accepted conference outputs", exact: true })
-    .click();
+  await page.getByRole("button", { name: /^Accepted for 2027/ }).click();
   await search.fill("SCCM");
   await expect(page.locator(".research-records > li")).toHaveCount(7);
-  await expect(page.locator(".status-tag")).toHaveText(
+  await expect(page.locator(".research-records .status-tag")).toHaveText(
     Array(7).fill("Accepted for presentation"),
   );
   await page.reload();
   await expect(search).toHaveValue("SCCM");
   await expect(page.locator(".research-records > li")).toHaveCount(7);
   await page
-    .getByRole("link", { name: "Ler em português", exact: true })
+    .getByRole("link", { name: "PT: Ler em português", exact: true })
     .click();
   await expect(page).toHaveURL(/pt-br\/research\?type=accepted&q=SCCM/);
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   await expect(page.getByRole("searchbox")).toHaveValue("SCCM");
-  await expect(page.locator(".status-tag")).toHaveText(
+  await expect(page.locator(".research-records .status-tag")).toHaveText(
     Array(7).fill("Aceito para apresentação"),
   );
   await page.goto(
@@ -99,13 +101,13 @@ test("research collection, combined filters, shared URLs, history, and recovery"
   await expect(page.locator(".research-records > li")).toHaveCount(1);
   await expect(page.locator(".research-records")).toContainText("Under review");
   await expect(page.locator(".research-records")).toContainText(
-    "Anaesthesia Critical Care & Pain Medicine",
+    "Journal of the Intensive Care Society",
   );
   await page.getByRole("searchbox").fill("unmatched-query");
   await page
     .getByRole("button", { name: "Show all research", exact: true })
     .click();
-  await expect(page.locator(".research-records > li")).toHaveCount(19);
+  await expect(page.locator(".research-records > li")).toHaveCount(21);
 });
 
 test("mobile keyboard menu: focus, Escape, route changes, resize", async ({
@@ -190,7 +192,7 @@ test("updated credentials and superseded claims stay consistent", async ({
   request,
 }) => {
   await page.goto("/cv");
-  await expect(page.locator("main")).toContainText("3.73/4.00");
+  await expect(page.locator("main")).toContainText("3.73/4.0");
   await expect(page.locator("main")).toContainText(
     "USMLE Step 1: Pass (September 2026)",
   );
@@ -241,8 +243,14 @@ test("blog, legacy redirects, metadata, and internal links", async ({
     "/blog/clinical-prediction-begins-with-the-clock",
   );
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  expect(sitemap).toContain("/blog/clinical-prediction-begins-with-the-clock");
-  expect(sitemap).toContain("/blog/building-tools-for-the-work-of-learning");
+  for (const route of routes)
+    expect(sitemap, route).toContain(
+      `<loc>https://www.felipef.com${route === "/" ? "" : route}</loc>`,
+    );
+  const portrait = await request.get("/images/felipe-portrait.jpg", {
+    maxRedirects: 0,
+  });
+  expect(portrait.status()).toBe(308);
   await page.goto("/not-a-real-page");
   await expect(page.locator("h1")).toBeVisible();
 });
@@ -278,19 +286,17 @@ test("citation relationships preserve distinct outputs and source omissions", as
   page,
 }) => {
   await page.goto("/research");
-  const records = page.locator(".research-records");
-  const ids = await records
-    .locator("> li")
-    .evaluateAll((els) => els.map((el) => el.id));
+  const records = page.locator(".research-records > li");
+  const ids = await records.evaluateAll((els) => els.map((el) => el.id));
   expect(new Set(ids).size).toBe(ids.length);
   await page.getByRole("searchbox").fill("Remimazolam");
-  await expect(records.locator("> li")).toHaveCount(3);
+  await expect(records).toHaveCount(3);
   await expect(
     page.locator("#record-remimazolam-propofol-sccm .record-authors"),
   ).toHaveCount(0);
   await page.goto("/cv");
-  await expect(page.locator("#manuscripts .cv-citations > li")).toHaveCount(5);
-  await expect(page.locator("#conferences .cv-citations > li")).toHaveCount(7);
+  await expect(page.locator("#manuscripts .cv-citations > li")).toHaveCount(6);
+  await expect(page.locator("#conferences .cv-citations > li")).toHaveCount(12);
 });
 
 test("localization, reciprocal alternates, and localized actions", async ({
@@ -311,7 +317,7 @@ test("localization, reciprocal alternates, and localized actions", async ({
       "https://www.felipef.com" + suffix,
     );
     await page
-      .getByRole("link", { name: "Read in English", exact: true })
+      .getByRole("link", { name: "EN: Read in English", exact: true })
       .click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page).toHaveURL(new RegExp(suffix || "/$"));
@@ -395,9 +401,7 @@ test("preferred host redirects and missing-page status", async ({
   );
   const missing = await request.get("/not-a-real-page");
   expect(missing.status()).toBe(404);
-  expect(await missing.text()).toContain(
-    "This page is not part of the current profile.",
-  );
+  expect(await missing.text()).toContain("Page not found");
   expect((await request.get("/blog/not-a-real-article")).status()).toBe(404);
 });
 
@@ -417,8 +421,105 @@ test("narrow portrait and language navigation do not obscure content or retain u
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/research?q=opioid");
   await page.getByRole("link", { name: "About", exact: true }).first().click();
+  // Until this navigation commits, the language link still belongs to /research.
+  await expect(page).toHaveURL(/\/about$/);
   await page
-    .getByRole("link", { name: "Ler em português", exact: true })
+    .getByRole("link", { name: "PT: Ler em português", exact: true })
     .click();
   await expect(page).toHaveURL(/\/pt-br\/about$/);
+});
+
+const jsonLd = (html: string) =>
+  Array.from(
+    html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+  ).flatMap(([, json]) => {
+    const data = JSON.parse(json);
+    return data["@graph"] ?? [data];
+  });
+
+test("every page has a unique title and description that carry the name", async ({
+  request,
+}) => {
+  const titles = new Map<string, string>();
+  const descriptions = new Map<string, string>();
+  for (const route of routes) {
+    const html = await (await request.get(route)).text();
+    const title = html.match(/<title>(.*?)<\/title>/)![1];
+    const description = html.match(
+      /<meta name="description" content="(.*?)"/,
+    )![1];
+    expect(title, route).toContain("Figueiredo");
+    expect(titles.get(title), `${route} repeats a title`).toBeUndefined();
+    expect(
+      descriptions.get(description),
+      `${route} repeats a description`,
+    ).toBeUndefined();
+    titles.set(title, route);
+    descriptions.set(description, route);
+    for (const data of jsonLd(html)) expect(data["@type"], route).toBeTruthy();
+  }
+});
+
+test("name variants are visible and match the structured data", async ({
+  page,
+  request,
+}) => {
+  const graph = jsonLd(await (await request.get("/")).text());
+  const person = graph.find((item) => item["@type"] === "Person");
+  const profile = graph.find((item) => item["@type"] === "ProfilePage");
+  expect(person.name).toBe("Felipe de Carvalho Figueiredo");
+  expect(profile.mainEntity["@id"]).toBe(person["@id"]);
+  await page.goto("/about");
+  for (const variant of [
+    "Felipe C. Figueiredo",
+    "Felipe Carvalho Figueiredo",
+    "Felipe Figueiredo Carvalho",
+    "Felipe Figueiredo",
+    "Felipe Carvalho",
+    "Figueiredo FC",
+  ]) {
+    expect(person.alternateName, variant).toContain(variant);
+    await expect(page.locator("main")).toContainText(variant);
+  }
+});
+
+test("articles carry an author, a date, and a study link", async ({
+  page,
+  request,
+}) => {
+  const [article] = jsonLd(await (await request.get(articles[0])).text());
+  expect(article["@type"]).toBe("BlogPosting");
+  expect(article.author.name).toBe("Felipe de Carvalho Figueiredo");
+  expect(article.datePublished).toBe("2026-12-27");
+  expect((await request.get(new URL(article.image).pathname)).status()).toBe(
+    200,
+  );
+  await page.goto(articles[0]);
+  await page
+    .getByRole("navigation", { name: "In this article" })
+    .getByRole("link")
+    .first()
+    .click();
+  await expect(page.locator(".prose h2").first()).toBeInViewport();
+  await page
+    .locator("article > footer")
+    .getByRole("link", { name: /^Inhaled vs intravenous sedation/ })
+    .click();
+  await expect(page).toHaveURL(new RegExp(studies[0] + "$"));
+});
+
+test("superseded profile statements do not return", async ({ request }) => {
+  for (const route of core) {
+    const html = await (await request.get(route)).text();
+    for (const phrase of [
+      /MD candidate/i,
+      /medical student at/i,
+      /expected graduation/i,
+      /graduation expected/i,
+      /language-model outputs/i,
+      /revis\w+ (de )?respostas/i,
+      /formatura prevista/i,
+    ])
+      expect(html, `${route}: ${phrase}`).not.toMatch(phrase);
+  }
 });
