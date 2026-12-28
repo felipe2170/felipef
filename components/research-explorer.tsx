@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { Authors } from "@/components/authors";
+import { StatusTag } from "@/components/status-tag";
 import {
   groupTitles,
   recordGroups,
@@ -148,29 +149,35 @@ export function ResearchExplorer({
             <ul className="research-records">
               {items.map((r) => (
                 <li key={r.id} id={`record-${r.id}`}>
-                  <h4 lang="en">
-                    {r.path ? (
-                      <Link
-                        href={r.path}
-                        hrefLang={locale === "en" ? undefined : "en"}
-                      >
-                        {r.title}
-                      </Link>
-                    ) : (
-                      r.title
-                    )}
-                  </h4>
-                  {r.authors && <Authors names={r.authors} />}
-                  <p className="record-meta">
-                    <span className="status-tag">{r.stage}</span>
-                    {r.detail && <span>{r.detail}</span>}
-                    {r.url && (
-                      <a href={r.url}>
-                        {r.registration}
-                        <ArrowIcon direction="diagonal" inline />
-                      </a>
-                    )}
+                  <p>
+                    <StatusTag group={r.group}>{r.stage}</StatusTag>
                   </p>
+                  <div>
+                    <h4 lang="en">
+                      {r.path ? (
+                        <Link
+                          href={r.path}
+                          hrefLang={locale === "en" ? undefined : "en"}
+                        >
+                          {r.title}
+                        </Link>
+                      ) : (
+                        r.title
+                      )}
+                    </h4>
+                    {r.authors && <Authors names={r.authors} />}
+                    {(r.detail || r.url) && (
+                      <p className="record-meta">
+                        {r.detail && <span>{r.detail}</span>}
+                        {r.url && (
+                          <a href={r.url}>
+                            {r.registration}
+                            <ArrowIcon direction="diagonal" inline />
+                          </a>
+                        )}
+                      </p>
+                    )}
+                  </div>
                 </li>
               ))}
             </ul>

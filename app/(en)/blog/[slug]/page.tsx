@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
+import { SectionNav } from "@/components/section-nav";
 import { formatBlogDate, getAllBlogPosts, getBlogPostBySlug } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
 import { siteProfile } from "@/lib/site";
@@ -75,11 +76,13 @@ export default async function BlogPostPage({ params }: Props) {
           />
           <h1>{post.title}</h1>
           <p className="note-article__summary">{post.summary}</p>
+        </header>
+        <aside className="note-article__aside" aria-label="Article details">
           <p className="note-article__meta">
             <span>
               By{" "}
               <Link href="/about" rel="author">
-                {siteProfile.name}, {siteProfile.credential}
+                {`${siteProfile.name},\u00a0${siteProfile.credential}`}
               </Link>
             </span>
             <time dateTime={post.date}>
@@ -95,19 +98,14 @@ export default async function BlogPostPage({ params }: Props) {
             )}
             <span>{post.readingMinutes} min read</span>
           </p>
-        </header>
-        {post.headings.length >= 5 && (
-          <nav className="note-article__toc" aria-label="In this article">
-            <p>In this article</p>
-            <ul>
-              {post.headings.map((heading) => (
-                <li key={heading.id}>
-                  <a href={`#${heading.id}`}>{heading.text}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
+          {post.headings.length >= 3 && (
+            <SectionNav
+              variant="list"
+              label="In this article"
+              items={post.headings.map(({ id, text }) => ({ id, label: text }))}
+            />
+          )}
+        </aside>
         <div
           className="prose"
           dangerouslySetInnerHTML={{ __html: post.html }}

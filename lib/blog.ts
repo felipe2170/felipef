@@ -49,6 +49,20 @@ const headingId = (text: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+/** Intrinsic size of a local SVG. It reserves the space before the image loads. */
+function svgSize(href: string) {
+  if (!/^\/images\/[a-z0-9-]+\.svg$/.test(href)) return undefined;
+  const svg = fs.readFileSync(path.join(process.cwd(), "public", href), "utf8");
+  const [, , viewWidth, viewHeight] =
+    svg
+      .match(/viewBox="([^"]+)"/)?.[1]
+      .split(/\s+/)
+      .map(Number) ?? [];
+  if (!viewWidth || !viewHeight) return undefined;
+  const width = Number(svg.match(/<svg[^>]* width="(\d+)"/)?.[1] ?? viewWidth);
+  return { width, height: Math.round((width * viewHeight) / viewWidth) };
+}
+
 function assertSafeSlug(slug: string) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
     throw new Error(`Invalid blog slug: ${slug}`);
@@ -118,16 +132,39 @@ export async function getBlogPostBySlug(slug: string) {
         if (depth === 2) headings.push({ id, text });
         return `<h${depth} id="${id}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
       },
+      // On phones each row becomes a block, and `data-label` names each value.
+      // The roles keep the table semantics when CSS changes the display.
+      table({ header, rows }) {
+        const labels = header.map(({ text }) => text);
+        const head = header
+          .map(
+            ({ tokens }) =>
+              `<th role="columnheader" scope="col">${this.parser.parseInline(tokens)}</th>`,
+          )
+          .join("");
+        const body = rows
+          .map((cells) => {
+            const columns = cells.map(({ tokens }, index) => {
+              const content = this.parser.parseInline(tokens);
+              return index === 0
+                ? `<th role="rowheader" scope="row">${content}</th>`
+                : `<td role="cell" data-label="${labels[index]}">${content}</td>`;
+            });
+            return `<tr role="row">${columns.join("")}</tr>`;
+          })
+          .join("");
+        return `<table role="table"><thead role="rowgroup"><tr role="row">${head}</tr></thead><tbody role="rowgroup">${body}</tbody></table>\n`;
+      },
+      image({ href, text }) {
+        const size = svgSize(href);
+        const dimensions = size
+          ? ` width="${size.width}" height="${size.height}"`
+          : "";
+        return `<img src="${href}" alt="${text.replaceAll('"', "&quot;")}" loading="lazy"${dimensions}>`;
+      },
     },
   });
-  const rendered = (await marked.parse(markdown))
-    // Wide tables scroll inside their own region on small screens.
-    .replace(
-      /<table>/g,
-      '<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>',
-    )
-    .replace(/<\/table>/g, "</table></div>")
-    .replace(/<img /g, '<img loading="lazy" ');
+  const rendered = await marked.parse(markdown);
   const html = sanitizeHtml(rendered, {
     allowedTags: [
       "p",
@@ -151,15 +188,19 @@ export async function getBlogPostBySlug(slug: string) {
       "th",
       "td",
       "img",
-      "div",
     ],
     allowedAttributes: {
       a: ["href", "title"],
-      img: ["src", "alt", "title", "loading"],
+      img: ["src", "alt", "title", "loading", "width", "height"],
       h2: ["id"],
       h3: ["id"],
       h4: ["id"],
-      div: ["class", "role", "aria-label", "tabindex"],
+      table: ["role"],
+      thead: ["role"],
+      tbody: ["role"],
+      tr: ["role"],
+      th: ["role", "scope"],
+      td: ["role", "data-label"],
     },
     allowedSchemes: ["http", "https", "mailto"],
   });

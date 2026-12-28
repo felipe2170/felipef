@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/arrow-icon";
+import { SectionNav } from "@/components/section-nav";
 import { Authors } from "@/components/authors";
 import { history, skills } from "@/lib/history";
 import { formatDate } from "@/lib/locale";
@@ -212,15 +213,11 @@ export function Cv({ locale = "en" }: { locale?: Locale }) {
         </p>
       </div>
       <div className="cv-layout">
-        <nav className="cv-nav" aria-label={t("CV sections", "Seções do CV")}>
-          <ul>
-            {sections.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`}>{s.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <SectionNav
+          variant="bar"
+          label={t("CV sections", "Seções do CV")}
+          items={sections}
+        />
         <div className="cv-document">
           {experience("education")}
           {experience("experience")}

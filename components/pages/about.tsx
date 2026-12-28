@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { JsonLd } from "@/components/json-ld";
 import { localizedPath, researchTotals, type Locale } from "@/lib/research";
+import { portraitPath } from "@/lib/seo";
 import { siteProfile } from "@/lib/site";
 import { person, personId, websiteId } from "@/lib/structured-data";
 import { Intro, Invitation } from "./shared";
@@ -41,6 +43,16 @@ export function About({ locale = "en" }: { locale?: Locale }) {
       </Intro>
       <div className="about-layout">
         <aside className="identity-note">
+          <Image
+            src={portraitPath}
+            alt={t(
+              "Portrait of Felipe de Carvalho Figueiredo",
+              "Retrato de Felipe de Carvalho Figueiredo",
+            )}
+            width={780}
+            height={975}
+            sizes="(max-width: 600px) 112px, 260px"
+          />
           <dl>
             <div>
               <dt>{t("Clinical interests", "Interesses clínicos")}</dt>
@@ -76,6 +88,20 @@ export function About({ locale = "en" }: { locale?: Locale }) {
                   "Portuguese, English (C2), French (B1), Spanish (B1)",
                   "Português, inglês (C2), francês (B1), espanhol (B1)",
                 )}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("Profiles", "Perfis")}</dt>
+              <dd className="identity-note__links">
+                <a href={siteProfile.links.orcid} rel="me">
+                  ORCID
+                </a>
+                <a href={siteProfile.links.scholar} rel="me">
+                  Google Scholar
+                </a>
+                <a href={siteProfile.links.linkedin} rel="me">
+                  LinkedIn
+                </a>
               </dd>
             </div>
           </dl>
@@ -127,9 +153,13 @@ export function About({ locale = "en" }: { locale?: Locale }) {
           <h2>{t("My name in publications", "Meu nome em publicações")}</h2>
           <p>
             {t(
-              "I publish as Figueiredo FC. My full name is Felipe de Carvalho Figueiredo. Records and searches can also show it as Felipe C. Figueiredo, Felipe Carvalho Figueiredo, Felipe Figueiredo, Felipe Carvalho, or, with the surnames inverted, Felipe Figueiredo Carvalho.",
-              "Publico como Figueiredo FC. Meu nome completo é Felipe de Carvalho Figueiredo. Registros e buscas também podem trazê-lo como Felipe C. Figueiredo, Felipe Carvalho Figueiredo, Felipe Figueiredo, Felipe Carvalho ou, com os sobrenomes invertidos, Felipe Figueiredo Carvalho.",
-            )}
+              "I publish as Figueiredo FC. My full name is Felipe de Carvalho Figueiredo. Records and searches can also show it as Felipe C. Figueiredo, Felipe Carvalho Figueiredo, Felipe Figueiredo, Felipe Carvalho, or, with the surnames inverted, Felipe Figueiredo Carvalho. My author identifier is",
+              "Publico como Figueiredo FC. Meu nome completo é Felipe de Carvalho Figueiredo. Registros e buscas também podem trazê-lo como Felipe C. Figueiredo, Felipe Carvalho Figueiredo, Felipe Figueiredo, Felipe Carvalho ou, com os sobrenomes invertidos, Felipe Figueiredo Carvalho. Meu identificador de autor é",
+            )}{" "}
+            <a href={siteProfile.links.orcid} rel="me">
+              ORCID {siteProfile.links.orcid.replace("https://orcid.org/", "")}
+            </a>
+            .
           </p>
         </div>
       </div>

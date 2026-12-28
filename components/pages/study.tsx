@@ -3,8 +3,10 @@ import { ArrowIcon } from "@/components/arrow-icon";
 import { Authors } from "@/components/authors";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { JsonLd } from "@/components/json-ld";
+import { StatusTag } from "@/components/status-tag";
 import { getAllBlogPosts } from "@/lib/blog";
 import { prosperoUrl, venueText } from "@/lib/research";
+import { outputGroup } from "@/lib/research-records";
 import { siteProfile } from "@/lib/site";
 import {
   getStudyPage,
@@ -69,7 +71,13 @@ function Output({ record }: { record: StudyRecord }) {
   return (
     <li id={record.id}>
       <p className="record-meta">
-        <span className="status-tag">{status(record)}</span>
+        <StatusTag
+          group={outputGroup(
+            record.type === "conference" ? record.format : record.stage,
+          )}
+        >
+          {status(record)}
+        </StatusTag>
         {record.type === "conference" && <span>{venueText(record, "en")}</span>}
         {record.type === "manuscript" && record.journal && (
           <span>{record.journal}</span>
@@ -211,6 +219,15 @@ export async function StudyPageView({ page }: { page: StudyPage }) {
               <p>
                 Researches anesthesiology and critical care and develops
                 clinical AI. Publishes as {siteProfile.publicationName}.
+              </p>
+              <p>
+                <a href={siteProfile.links.orcid} rel="me">
+                  ORCID
+                </a>{" "}
+                ·{" "}
+                <a href={siteProfile.links.scholar} rel="me">
+                  Google Scholar
+                </a>
               </p>
             </section>
           </aside>

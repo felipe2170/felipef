@@ -45,7 +45,7 @@ export function Research({ locale = "en" }: { locale?: Locale }) {
       </nav>
       <section id="selected" className="section-block">
         <h2>{t("Selected questions", "Perguntas selecionadas")}</h2>
-        <SelectedCases locale={locale} anchors />
+        <SelectedCases locale={locale} onResearchPage />
       </section>
       <section id="research-library" className="section-block">
         <h2>{t("All work", "Todos os trabalhos")}</h2>

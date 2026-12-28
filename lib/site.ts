@@ -26,7 +26,10 @@ export interface SiteProfile {
     title: string;
     organization: string;
   };
+  /** Profiles that belong to Felipe. All of them go into the structured data. */
   links: {
+    orcid: string;
+    scholar: string;
     linkedin: string;
     github: string;
   };
@@ -147,11 +150,13 @@ export const siteProfile: SiteProfile = {
     organization: "Afya",
   },
   links: {
+    orcid: "https://orcid.org/0009-0006-4211-0904",
+    scholar: "https://scholar.google.com/citations?user=42LgdV0AAAAJ",
     linkedin: "https://www.linkedin.com/in/felipedcfigueiredo",
     github: "https://github.com/felipe2170",
   },
   cvDate: "2026-12-21",
-  updatedAt: "2026-12-27",
+  updatedAt: "2026-12-28",
 };
 
 export const experiences: Experience[] = [

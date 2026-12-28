@@ -14,6 +14,16 @@ export const recordGroups = [
 ] as const;
 export type RecordGroup = (typeof recordGroups)[number];
 
+/** Group of an output, from its English stage or format in lib/site.ts. */
+export const outputGroup = (stage: string): RecordGroup =>
+  stage === "Under review"
+    ? "under-review"
+    : stage === "In preparation"
+      ? "in-preparation"
+      : stage.startsWith("Accepted")
+        ? "accepted"
+        : "presented";
+
 export const groupTitles: Record<RecordGroup, LocalText> = {
   "under-review": words("Manuscripts under review", "Manuscritos em avaliação"),
   accepted: words(
