@@ -55,6 +55,17 @@ const pages = {
       "Currículo de Felipe C. Figueiredo: graduação em Medicina na UFMG (2026), USMLE Step 1, IA clínica na Afya, manuscritos e trabalhos de congresso.",
     ),
   },
+  collaborate: {
+    path: "/collaborate",
+    title: words(
+      "Research Collaboration in Anesthesiology and Critical Care",
+      "Colaboração em pesquisa: anestesiologia e terapia intensiva",
+    ),
+    description: words(
+      "Work with Felipe C. Figueiredo, MD, on systematic reviews and meta-analyses in anesthesiology and critical care: topics, methods, and how to propose a project.",
+      "Trabalhe com Felipe C. Figueiredo em revisões sistemáticas e metanálises em anestesiologia e terapia intensiva: temas, métodos e como propor um projeto.",
+    ),
+  },
   contact: {
     path: "/contact",
     title: words("Contact", "Contato"),

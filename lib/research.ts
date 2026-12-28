@@ -97,7 +97,12 @@ const methodsPt = (methods?: string) =>
             : "Software de pesquisa";
 
 const whenText = (when: string, locale: Locale) =>
-  locale === "en" ? when : when.replace("May 2027", "maio de 2027");
+  locale === "en"
+    ? when
+    : when.replace(/(\w+) (\d+–\d+), (\d{4})$/, (_, month, days, year) => {
+        const months: Record<string, string> = { March: "março", May: "maio" };
+        return `${days} de ${months[month] ?? month} de ${year}`;
+      });
 
 /** Venue line for a conference output, in the page language. */
 export const venueText = (o: Presentation, locale: Locale) =>

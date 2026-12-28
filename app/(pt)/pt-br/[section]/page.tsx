@@ -3,6 +3,7 @@ import { About } from "@/components/pages/about";
 import { Research } from "@/components/pages/research";
 import { Software } from "@/components/pages/software";
 import { Cv } from "@/components/pages/cv";
+import { Collaborate } from "@/components/pages/collaborate";
 import { Contact } from "@/components/pages/contact";
 import { essentialMetadata } from "@/lib/page-info";
 const pages = {
@@ -10,6 +11,7 @@ const pages = {
   research: Research,
   projects: Software,
   cv: Cv,
+  collaborate: Collaborate,
   contact: Contact,
 };
 type Key = keyof typeof pages;

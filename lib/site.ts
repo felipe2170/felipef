@@ -80,11 +80,13 @@ export interface Presentation {
     | "Digital poster"
     | "Review presentation"
     | "Case presentation";
-  /** Conference place and month, only when the source states them. */
+  /** Place and dates, from the CV or from the website of the congress. */
   when?: string;
   /** Published abstract, as cited in the source CV. */
   citation?: string;
   doi?: string;
+  /** Poster or slides in public/posters, added only after the presentation. */
+  poster?: string;
   status: ContentStatus;
 }
 
@@ -464,7 +466,7 @@ export const acceptedAbstracts: Presentation[] = [
     authors: "Figueiredo FC, et al.",
     year: 2027,
     venue: "ATS International Conference",
-    when: "New Orleans, LA, May 2027",
+    when: "New Orleans, LA, May 14–19, 2027",
     format: "Accepted poster presentation",
     status: "published",
   },
@@ -472,6 +474,7 @@ export const acceptedAbstracts: Presentation[] = [
     ...item,
     year: 2027,
     venue: "SCCM Critical Care Congress",
+    when: "San Diego, CA, March 14–16, 2027",
     format: "Accepted for presentation" as const,
     status: "published" as const,
   })),
@@ -498,7 +501,7 @@ export const projects: ProjectCaseStudy[] = [
     direction:
       "Clinia centralizes those workflows in a web application designed around the practical routines of Brazilian medical internship rotations.",
     highlight:
-      "About 200 users across multiple Brazilian medical schools (December 2026 CV).",
+      "Adopted by about 200 medical students at several Brazilian medical schools. The count is of different students.",
     role: "My work spans the clinical workflow, product structure, and software implementation.",
     limitation:
       "Educational workflow software. It is not a clinical record system and is not intended to guide patient-care decisions.",
@@ -601,11 +604,13 @@ export const publicRoutes = [
   "/projects",
   "/cv",
   "/blog",
+  "/collaborate",
   "/contact",
   "/pt-br",
   "/pt-br/about",
   "/pt-br/research",
   "/pt-br/projects",
   "/pt-br/cv",
+  "/pt-br/collaborate",
   "/pt-br/contact",
 ] as const;

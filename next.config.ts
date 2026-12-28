@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import { acceptedAbstracts } from "./lib/site";
+import { studyPath } from "./lib/studies";
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   allowedDevOrigins: ["127.0.0.1"],
@@ -17,6 +20,13 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/notes/:path*", destination: "/blog/:path*", permanent: true },
+      // Printed QR codes use these addresses. Keep them, and change only the
+      // destination. `from` lets the analytics count visits from each code.
+      ...acceptedAbstracts.map(({ id, studyId }) => ({
+        source: `/go/${id}`,
+        destination: `${studyPath(studyId)}?from=${id}`,
+        permanent: false,
+      })),
       {
         source: "/images/felipe-portrait.jpg",
         destination: "/images/felipe-de-carvalho-figueiredo-md.jpg",

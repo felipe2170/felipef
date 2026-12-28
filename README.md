@@ -39,6 +39,10 @@ PREVIEW_URL=http://127.0.0.1:3001 SCREENSHOT_DIR=/tmp/felipe-preview node script
 
 The source for the current data is the user-supplied `Felipe_Figueiredo_CV_1.docx` (December 2026). The [December implementation record](docs/implementation-2026-12.md) lists the changes, the decisions, and the open points. Earlier records remain historical.
 
+## Measure visits
+
+Vercel Web Analytics runs only in the production deployment. Turn it on once in the Vercel dashboard: project → Analytics → Enable. Views of `/actions/<name>` are clicks on elements with `data-action`, and views of `/go/<code>` are visits from a printed QR code. The [congress guide](docs/congress-2027/README.md) explains the codes.
+
 ## Replace the CV
 
 1. Read the complete new source, including any tables/images, and reconcile `lib/site.ts` and translations.

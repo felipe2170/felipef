@@ -10,6 +10,7 @@ import { ThemeToggle } from "./theme-toggle";
 const navigation = [
   { href: "/about", label: "About" },
   { href: "/research", label: "Research" },
+  { href: "/collaborate", label: "Collaborate" },
   { href: "/projects", label: "Software" },
   { href: "/cv", label: "CV" },
   { href: "/blog", label: "Writing" },
@@ -30,6 +31,7 @@ export function SiteHeader({ locale = "en" }: { locale?: Locale }) {
   const labels = [
     "Sobre",
     "Pesquisa",
+    "Colaboração",
     "Software",
     "CV",
     "Textos (EN)",

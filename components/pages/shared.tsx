@@ -75,16 +75,19 @@ export function Invitation({ locale }: { locale: Locale }) {
   return (
     <section className="invitation">
       <div>
-        <h2>{t("Contact", "Contato")}</h2>
+        <h2>{t("Research collaboration", "Colaboração em pesquisa")}</h2>
         <p>
           {t(
-            "Write to me about evidence synthesis, anesthesiology and critical care research, or clinical AI.",
-            "Escreva para mim sobre síntese de evidências, pesquisa em anestesiologia e terapia intensiva ou IA clínica.",
+            "I am looking for clinicians and research groups to work with on anesthesiology and critical care evidence.",
+            "Procuro profissionais e grupos de pesquisa para trabalhar com evidências em anestesiologia e terapia intensiva.",
           )}
         </p>
       </div>
-      <Link className="button-link" href={localizedPath("/contact", locale)}>
-        {t("Contact me", "Entrar em contato")} <ArrowIcon />
+      <Link
+        className="button-link"
+        href={localizedPath("/collaborate", locale)}
+      >
+        {t("Propose a project", "Propor um projeto")} <ArrowIcon />
       </Link>
     </section>
   );

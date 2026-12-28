@@ -139,8 +139,8 @@ export function About({ locale = "en" }: { locale?: Locale }) {
           </p>
           <p>
             {t(
-              "I built Clinia, open-source software for notes and case logs during clinical rotations. It has about 200 users at several Brazilian medical schools.",
-              "Desenvolvi o Clinia, software de código aberto para anotações e registros de casos durante o internato. O Clinia tem cerca de 200 usuários em várias faculdades brasileiras.",
+              "I built Clinia, open-source software for notes and case logs during clinical rotations. About 200 medical students at several Brazilian medical schools have adopted it.",
+              "Desenvolvi o Clinia, software de código aberto para anotações e registros de casos durante o internato. Cerca de 200 estudantes de várias faculdades brasileiras adotaram o Clinia.",
             )}
           </p>
           <h2>{t("Teaching and service", "Ensino e voluntariado")}</h2>

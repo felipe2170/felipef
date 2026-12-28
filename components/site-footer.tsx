@@ -39,7 +39,11 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
           </a>
         </nav>
         <p className="site-footer__legal">
-          © {siteProfile.updatedAt.slice(0, 4)} {siteProfile.shortName}
+          © {siteProfile.updatedAt.slice(0, 4)} {siteProfile.shortName}.{" "}
+          {t(
+            "Visits are counted without cookies.",
+            "As visitas são contadas sem cookies.",
+          )}
         </p>
         <a className="site-footer__top" href="#top">
           {t("Back to top", "Voltar ao início")} <ArrowIcon direction="up" />

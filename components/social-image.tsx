@@ -6,15 +6,19 @@ import { portraitPath } from "@/lib/seo";
 import { siteProfile } from "@/lib/site";
 
 const size = { width: 1200, height: 630 };
-const file = (...parts: string[]) =>
-  fs.readFileSync(path.join(process.cwd(), ...parts));
-
 export default function OpenGraphImage() {
-  const portrait = `data:image/jpeg;base64,${file("public", portraitPath).toString("base64")}`;
-  const display = file(
-    "assets",
-    "fonts",
-    "CormorantGaramond-SemiBold-subset.ttf",
+  // Name the folder in each path, so that the build traces only these files.
+  const photo = fs.readFileSync(
+    path.join(process.cwd(), "public", portraitPath),
+  );
+  const portrait = `data:image/jpeg;base64,${photo.toString("base64")}`;
+  const display = fs.readFileSync(
+    path.join(
+      process.cwd(),
+      "assets",
+      "fonts",
+      "CormorantGaramond-SemiBold-subset.ttf",
+    ),
   );
   return new ImageResponse(
     <div
