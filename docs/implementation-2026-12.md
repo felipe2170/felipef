@@ -1,6 +1,6 @@
 # December 2026 update
 
-Source: `Felipe_Figueiredo_CV_1.docx`, supplied by the user. The DOCX is copied byte-for-byte to the stable download URL. The PDF is exported from that copy with `scripts/render-cv.py`.
+Source: `Felipe_Figueiredo_CV_1.docx`, supplied by the user. The DOCX is copied byte-for-byte to the stable download URL. The PDF is exported from that copy with `scripts/render-cv.py`. An update of December 28, 2026, made at the user's request, replaced both files.
 
 ## Content
 
@@ -31,7 +31,8 @@ Source: the user's message and a screenshot of the user's PROSPERO account. The 
 - PROSPERO, 10 records in the user's account: 5 with a manuscript above, and 5 others (`registeredReviews` in `lib/site.ts`). A co-author registered the septal myectomy review, so it is not in the total.
 - The remimazolam registration (CRD420261437255) compares it with standard of care. Its manuscript is now on that study page. The former network meta-analysis page redirects there.
 - "Individualized Cerebral Autoregulation-derived Blood-pressure Targets" is replaced by the PROSPERO title of the same topic.
-- The downloadable CV is older and still shows the earlier status.
+- The CV files were updated to match on December 28, 2026, in the user's original layout: manuscript status, five more PROSPERO registrations, the place of the SCCM congress, and Clinia adoption in medical students. The user confirmed first authorship of both BJA articles, septal myectomy as the fifth manuscript, and the end of the network meta-analysis as a separate project.
+- The volunteer roles use the wording of the CV, "Volunteer Student Physician".
 
 ## Design optimization (December 28, 2026)
 
