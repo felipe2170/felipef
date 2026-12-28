@@ -54,6 +54,25 @@ export function Contact({ locale = "en" }: { locale?: Locale }) {
         </article>
         <article>
           <div>
+            <h2>{t("Research profiles", "Perfis de pesquisa")}</h2>
+            <p>
+              {t(
+                "Publications and author identifier.",
+                "Publicações e identificador de autor.",
+              )}
+            </p>
+          </div>
+          <div className="link-stack">
+            <a className="text-link" href={siteProfile.links.orcid} rel="me">
+              ORCID <ArrowIcon direction="diagonal" />
+            </a>
+            <a className="text-link" href={siteProfile.links.scholar} rel="me">
+              Google Scholar <ArrowIcon direction="diagonal" />
+            </a>
+          </div>
+        </article>
+        <article>
+          <div>
             <h2>{t("CV and code", "Currículo e código")}</h2>
             <p>
               {t(

@@ -7,7 +7,11 @@ import {
 } from "./site";
 import { getStudyPage, studyPath } from "./studies";
 import { words, stageText, type Locale, type LocalText } from "./locale";
-import { recordGroups, type ResearchRecord } from "./research-records";
+import {
+  outputGroup,
+  recordGroups,
+  type ResearchRecord,
+} from "./research-records";
 export { localizedPath, stageText, type Locale } from "./locale";
 
 export type SelectedCase = {
@@ -199,6 +203,7 @@ export function caseOutputs(slug: string, locale: Locale) {
       .filter((o) => o.status === "published" && ids.includes(o.studyId))
       .map((o) => ({
         id: o.id,
+        group: outputGroup(o.format),
         stage: stageText(o.format, locale),
         venue: o.citation
           ? `Circulation, ${o.venue.replace("American Heart Association", "AHA")} ${o.year}`
@@ -208,6 +213,7 @@ export function caseOutputs(slug: string, locale: Locale) {
       .filter((o) => o.status === "published" && ids.includes(o.studyId))
       .map((o) => ({
         id: o.id,
+        group: outputGroup(o.stage),
         stage:
           locale === "en"
             ? `Manuscript ${o.stage.toLowerCase()}`

@@ -32,11 +32,7 @@ export function EmailReveal({ locale = "en" }: { locale?: "en" | "pt-BR" }) {
     <div className="email-reveal">
       {revealed ? (
         <>
-          <a
-            ref={emailLink}
-            className="text-link text-link--large"
-            href={`mailto:${address}`}
-          >
+          <a ref={emailLink} className="text-link" href={`mailto:${address}`}>
             {address}
           </a>
           <br />
@@ -46,7 +42,7 @@ export function EmailReveal({ locale = "en" }: { locale?: "en" | "pt-BR" }) {
         </>
       ) : (
         <button
-          className="text-link text-link--large email-button"
+          className="button-link"
           type="button"
           onClick={() => setRevealed(true)}
         >

@@ -22,6 +22,20 @@ Source: `Felipe_Figueiredo_CV_1.docx`, supplied by the user. The DOCX is copied 
 - Arrow direction has a meaning: right is a page, down is a download or a section, diagonal is an external site.
 - "Page not found" has plain text and useful links.
 
+## Design optimization (December 28, 2026)
+
+Lighthouse (local production build, simulated phone) was already at 99 for performance and 100 for accessibility, best practices and SEO, so this pass worked on layout.
+
+- Article tables: on phones each row becomes a labeled block. Before, the main-result column was outside the screen.
+- Section navigation (`components/section-nav.tsx`): the CV and the articles mark the section in view. It stays beside the text on desktop. On phones, the CV has a sideways row and articles have a list that opens on request.
+- Status labels (`components/status-tag.tsx`): solid for presented or published, filled for accepted, outlined for under review, dashed for in preparation.
+- Research library: status has its own column on desktop. The selected questions on that page no longer repeat the status that the library shows.
+- Cards for research questions and articles are clickable as a whole.
+- Articles use the same left column as the CV and About pages.
+- The About page shows the portrait and the research profiles. ORCID and Google Scholar are also on the Contact page, in the footer, on each study page, and in the `Person` data.
+- Phones: the home page leaves out the Clinia illustration, which the software page shows.
+- Section spacing is smaller, numerals are uniform, and article images reserve their space.
+
 ## Search strategy
 
 Audience: the United States, in US English. Portuguese pages keep `hreflang` alternates.
@@ -37,7 +51,7 @@ No page contains hidden text or repeated keyword lists. Position in search resul
 
 1. Merge and deploy.
 2. Verify `felipef.com` as a domain property in Google Search Console and submit `https://www.felipef.com/sitemap.xml`.
-3. Link to `https://www.felipef.com` from LinkedIn, GitHub, ORCID and Google Scholar. Use the same full name on each. Then add the ORCID and Scholar addresses to `siteProfile.links`.
+3. Link to `https://www.felipef.com` from LinkedIn, GitHub, ORCID and Google Scholar. Use the same full name on each. The site already links to all four from `siteProfile.links`.
 4. Change the homepage of the GitHub repository to `https://www.felipef.com`.
 5. After each congress, add the abstract DOI to the output record.
 
@@ -53,7 +67,7 @@ No page contains hidden text or repeated keyword lists. Position in search resul
 ## Verification
 
 - TypeScript check and production build: pass.
-- Playwright: 26 tests pass. They cover status codes, axe checks on 19 routes (390 and 1440 px, light and dark), all internal links, unique titles and descriptions, structured data, name variants, and the absence of superseded statements.
+- Playwright: 29 tests pass. They cover status codes, axe checks on 19 routes (390 and 1440 px, light and dark), all internal links, unique titles and descriptions, structured data, name variants, and the absence of superseded statements.
 - A separate axe run covered all 35 pages that existed before the removal of the two studies, light at 1440 px and dark at 390 px. It found one heading-order error on the two CV pages. The error is corrected.
 - One test failed intermittently because it clicked the language link before the previous navigation ended. The test now waits for that navigation, and 40 of 40 repeats pass.
 - Screens were inspected at 320, 390, 768, 1024 and 1440 px, and in print for the CV page.

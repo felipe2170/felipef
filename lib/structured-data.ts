@@ -54,6 +54,7 @@ export const person = {
   ],
   knowsLanguage: ["pt-BR", "en", "fr", "es"],
   homeLocation: { "@type": "Place", name: siteProfile.location },
+  identifier: siteProfile.links.orcid,
   sameAs: Object.values(siteProfile.links),
 };
 

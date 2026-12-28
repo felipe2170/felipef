@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowIcon } from "@/components/arrow-icon";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { StatusTag } from "@/components/status-tag";
 import { caseOutputs, cases, localizedPath, type Locale } from "@/lib/research";
 
 export function Intro({
@@ -26,18 +27,21 @@ export function Intro({
 
 export function SelectedCases({
   locale,
-  anchors = false,
+  onResearchPage = false,
 }: {
   locale: Locale;
-  /** Add the stable section anchors. Only the research page needs them. */
-  anchors?: boolean;
+  /**
+   * The research page needs the stable anchors. It lists the status of every
+   * output in the library below, so the cards leave it out.
+   */
+  onResearchPage?: boolean;
 }) {
   return (
     <div className="case-previews">
       {cases.map((c) => (
         <article
           className="study-case"
-          id={anchors ? c.id : undefined}
+          id={onResearchPage ? c.id : undefined}
           key={c.id}
         >
           <p className="study-case__topic">{c.topic[locale]}</p>
@@ -50,14 +54,16 @@ export function SelectedCases({
             </Link>
           </h3>
           <p>{c.question[locale]}</p>
-          <ul className="study-case__outputs">
-            {caseOutputs(c.slug, locale).map((output) => (
-              <li key={output.id}>
-                <span className="status-tag">{output.stage}</span>
-                {output.venue && <span>{output.venue}</span>}
-              </li>
-            ))}
-          </ul>
+          {!onResearchPage && (
+            <ul className="study-case__outputs">
+              {caseOutputs(c.slug, locale).map((output) => (
+                <li key={output.id}>
+                  <StatusTag group={output.group}>{output.stage}</StatusTag>
+                  {output.venue && <span>{output.venue}</span>}
+                </li>
+              ))}
+            </ul>
+          )}
         </article>
       ))}
     </div>

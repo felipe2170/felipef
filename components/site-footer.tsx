@@ -25,6 +25,12 @@ export function SiteFooter({ locale = "en" }: { locale?: Locale }) {
           <Link href={localizedPath("/contact", locale)}>
             {t("Contact", "Contato")}
           </Link>
+          <a href={siteProfile.links.orcid} rel="me">
+            ORCID <ArrowIcon direction="diagonal" />
+          </a>
+          <a href={siteProfile.links.scholar} rel="me">
+            Google Scholar <ArrowIcon direction="diagonal" />
+          </a>
           <a href={siteProfile.links.linkedin} rel="me">
             LinkedIn <ArrowIcon direction="diagonal" />
           </a>

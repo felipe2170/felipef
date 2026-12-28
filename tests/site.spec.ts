@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { publicRoutes } from "../lib/site";
+import { publicRoutes, siteProfile } from "../lib/site";
 import { studyPages } from "../lib/studies";
 
 const articles = [
@@ -469,6 +469,13 @@ test("name variants are visible and match the structured data", async ({
   const profile = graph.find((item) => item["@type"] === "ProfilePage");
   expect(person.name).toBe("Felipe de Carvalho Figueiredo");
   expect(profile.mainEntity["@id"]).toBe(person["@id"]);
+  for (const link of Object.values(siteProfile.links)) {
+    expect(person.sameAs).toContain(link);
+    await page.goto("/contact");
+    await expect(
+      page.locator("main").locator(`a[rel="me"][href="${link}"]`),
+    ).toBeVisible();
+  }
   await page.goto("/about");
   for (const variant of [
     "Felipe C. Figueiredo",
@@ -542,4 +549,59 @@ test("withdrawn studies stay off every page", async ({ request }) => {
     "hypotension-warnings-traumatic-brain-injury",
   ])
     expect((await request.get(`/research/${slug}`)).status()).toBe(404);
+});
+
+test("section navigation follows the reader on desktop and phone", async ({
+  page,
+}) => {
+  const current = page.locator('.section-nav a[aria-current="true"]');
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/cv");
+    const nav = page.getByRole("navigation", { name: "CV sections" });
+    await nav.getByRole("link", { name: "Conferences" }).click();
+    await expect(current).toHaveText("Conferences");
+    await expect(current).toBeInViewport();
+    const heading = page.locator("#conferences h2");
+    await expect(heading).toBeInViewport();
+    // The sticky header and row must not cover the heading.
+    await expect
+      .poll(async () => (await heading.boundingBox())!.y)
+      .toBeGreaterThan(width === 390 ? 122 : 80);
+  }
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto(articles[0]);
+  const toggle = page.getByRole("button", { name: "In this article" });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await toggle.click();
+  await page.getByRole("link", { name: "Status in the United States" }).click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page.locator("#status-in-the-united-states")).toBeInViewport();
+});
+
+test("trial table shows every value on a phone and keeps its semantics", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto(articles[0]);
+  const table = page.getByRole("table");
+  await expect(table.getByRole("rowheader")).toHaveCount(3);
+  await expect(table.getByRole("cell")).toHaveCount(9);
+  for (const cell of await table.getByRole("cell").all()) {
+    const box = (await cell.boundingBox())!;
+    expect(box.x + box.width).toBeLessThanOrEqual(390);
+  }
+});
+
+test("a research card opens its page from any point", async ({ page }) => {
+  await page.goto("/");
+  const text = page
+    .locator(".study-case")
+    .first()
+    .getByText(/does inhaled sedation change mortality/);
+  await text.scrollIntoViewIfNeeded();
+  // The link covers the card, so click the position and not the text element.
+  const box = (await text.boundingBox())!;
+  await page.mouse.click(box.x + 20, box.y + box.height / 2);
+  await expect(page).toHaveURL(new RegExp(studies[0] + "$"));
 });
