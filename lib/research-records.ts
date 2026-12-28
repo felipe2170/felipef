@@ -18,7 +18,7 @@ export type RecordGroup = (typeof recordGroups)[number];
 export const outputGroup = (stage: string): RecordGroup =>
   stage === "Under review"
     ? "under-review"
-    : stage === "In preparation"
+    : stage === "In preparation" || stage === "Under author revision"
       ? "in-preparation"
       : stage.startsWith("Accepted")
         ? "accepted"
@@ -32,10 +32,10 @@ export const groupTitles: Record<RecordGroup, LocalText> = {
   ),
   presented: words("Abstracts and posters", "Resumos e pôsteres"),
   "in-preparation": words(
-    "Manuscripts in preparation",
-    "Manuscritos em preparação",
+    "Manuscripts in revision or preparation",
+    "Manuscritos em revisão ou preparação",
   ),
-  studies: words("Ongoing studies", "Estudos em andamento"),
+  studies: words("Other registered reviews", "Outras revisões registradas"),
 };
 
 export type ResearchRecord = {

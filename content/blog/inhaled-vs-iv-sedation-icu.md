@@ -10,7 +10,7 @@ study: "inhaled-vs-intravenous-sedation-icu"
 
 Inhaled sedation with isoflurane keeps ventilated adults at a target sedation level about as well as propofol does. The randomized evidence through December 2026 does not show lower mortality with inhaled drugs. One large trial in ARDS found lower 90-day survival with sevoflurane. One large trial in acute hypoxemic respiratory failure found no mortality difference with an isoflurane-based strategy.
 
-I work on this question. I am first author of a [meta-analysis with trial sequential analysis accepted as a poster for ATS 2027](/research/inhaled-vs-intravenous-sedation-icu) and of a registered systematic review in preparation. This article uses published work by other groups only. It does not report results from either of mine.
+I work on this question. I am first author of a [meta-analysis with trial sequential analysis accepted as a poster for ATS 2027](/research/inhaled-vs-intravenous-sedation-icu) and of a registered systematic review that we are revising. This article uses published work by other groups only. It does not report results from either of mine.
 
 ## The three trials to know
 

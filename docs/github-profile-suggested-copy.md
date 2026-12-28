@@ -17,6 +17,7 @@ At Afya, I work as an Assistant Editor and Healthcare Consultant and contribute 
 As of December 2026:
 
 - **Accepted for 2027:** one poster at the ATS International Conference (inhaled vs intravenous sedation) and seven abstracts at the SCCM Critical Care Congress.
-- **Manuscripts under review:** three systematic reviews, on cerebral autoregulation monitoring in cardiac surgery, prophylactic intubation before endoscopy in upper GI bleeding, and septal myectomy with mitral repair or replacement.
+- **Under review:** five manuscripts. Three are systematic reviews, on prophylactic intubation before endoscopy in upper GI bleeding, HTK vs blood cardioplegia, and septal myectomy with mitral repair or replacement. Two are correspondence at the British Journal of Anaesthesia, on remimazolam and on cerebral autoregulation and delirium.
+- **PROSPERO:** ten registered reviews.
 
 [Website](https://www.felipef.com) · [Research](https://www.felipef.com/research) · [CV](https://www.felipef.com/cv) · [LinkedIn](https://www.linkedin.com/in/felipedcfigueiredo)

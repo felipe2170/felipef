@@ -17,7 +17,6 @@ const topics = [
       "inhaled-vs-intravenous-sedation-icu",
       "remimazolam-vs-propofol-icu-sedation",
       "remimazolam-vs-standard-of-care-icu",
-      "remimazolam-icu-network-meta-analysis",
     ],
   },
   {

@@ -12,13 +12,14 @@ export const stageText = (stage: string, locale: Locale) =>
     : ({
         "Under review": "Em avaliação",
         "In preparation": "Em preparação",
+        "Under author revision": "Em revisão pelos autores",
         "Accepted for presentation": "Aceito para apresentação",
         "Accepted poster presentation": "Aceito como pôster",
         "Poster · Published abstract": "Pôster · Resumo publicado",
         "Digital poster": "Pôster digital",
         "Review presentation": "Apresentação de revisão",
         "Case presentation": "Apresentação de caso",
-        "Research project": "Projeto de pesquisa",
+        Registered: "Registrada",
       }[stage] ?? stage);
 /** Dates in the page language. Accepts an ISO date. */
 export const formatDate = (iso: string, locale: Locale) =>

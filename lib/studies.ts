@@ -123,7 +123,7 @@ export const studyPages: StudyPage[] = [
       "In adults who receive mechanical ventilation in the ICU, does inhaled sedation change mortality compared with intravenous sedation?",
     context: [
       "Isoflurane and sevoflurane are volatile anesthetics. In the ICU, a device in the breathing circuit vaporizes the drug, and the patient eliminates most of it through the lungs. Trials have measured faster wake-up and lower opioid doses with this route. Mortality is a separate question, and the two largest randomized trials did not agree.",
-      "Two of my outputs address it. The ATS 2027 poster examines mortality and adds trial sequential analysis, which estimates how much randomized information a meta-analysis needs before its result is stable. The manuscript in preparation reviews the randomized trials and is registered in PROSPERO.",
+      "Two of my outputs address it. The ATS 2027 poster examines mortality and adds trial sequential analysis, which estimates how much randomized information a meta-analysis needs before its result is stable. The manuscript, now under author revision, reviews the randomized trials and is registered in PROSPERO.",
     ],
     evidence: [source.sesar, source.saveIcu, source.umbrella],
     related: [
@@ -162,7 +162,6 @@ export const studyPages: StudyPage[] = [
     ],
     related: [
       "remimazolam-vs-standard-of-care-icu",
-      "remimazolam-icu-network-meta-analysis",
       "inhaled-vs-intravenous-sedation-icu",
     ],
     about: ["Remimazolam", "Propofol", "Sedation", "Critical care"],
@@ -174,43 +173,19 @@ export const studyPages: StudyPage[] = [
     title: "Remimazolam vs standard-of-care sedation in the adult ICU",
     seoTitle: "Remimazolam vs Standard of Care in the Adult ICU (SCCM 2027)",
     description:
-      "Systematic review and meta-analysis of remimazolam vs standard-of-care sedation in adult ICUs, accepted for SCCM 2027. First author: Felipe C. Figueiredo, MD.",
+      "Systematic review of remimazolam vs standard-of-care sedation in adult ICUs: abstract accepted for SCCM 2027 and correspondence under review. Figueiredo FC, et al.",
     question:
       "In adult ICU patients, how does remimazolam compare with the sedatives already in routine use?",
     context: [
       "Standard sedation differs between ICUs. Propofol, dexmedetomidine, and midazolam are all plausible comparators, and each has a different profile for hypotension, bradycardia, accumulation, and delirium. A pooled comparison with “standard of care” answers a pragmatic question, but its meaning depends on which comparators the trials used.",
-      "This abstract is separate from the direct comparison with propofol and from the network meta-analysis.",
+      "The SCCM abstract compares remimazolam with standard of care and is separate from the direct comparison with propofol. The correspondence concerns trials published in Chinese and their place in the evidence on sedation during mechanical ventilation.",
     ],
     evidence: [source.padis, source.nakahara],
     related: [
       "remimazolam-vs-propofol-icu-sedation",
-      "remimazolam-icu-network-meta-analysis",
       "inhaled-vs-intravenous-sedation-icu",
     ],
     about: ["Remimazolam", "Dexmedetomidine", "Midazolam", "Critical care"],
-  },
-  {
-    slug: "remimazolam-icu-network-meta-analysis",
-    studyIds: ["remimazolam-network"],
-    topic: "ICU sedation",
-    title: "Remimazolam in the ICU: a network meta-analysis",
-    seoTitle:
-      "Remimazolam in the ICU: Systematic Review and Network Meta-Analysis",
-    description:
-      "PROSPERO-registered systematic review and network meta-analysis of remimazolam as a sedative in adult ICUs. Manuscript in preparation. Figueiredo FC, et al.",
-    question:
-      "Where does remimazolam stand among the sedatives used in adult ICUs when direct and indirect evidence are combined?",
-    context: [
-      "Trials compare remimazolam with different drugs, so no single pairwise meta-analysis covers the clinical choice. A network meta-analysis links those comparisons through shared comparators.",
-      "That link has a condition: the trials must be similar enough in patients, sedation depth, and duration for the indirect estimates to be credible. Short postoperative sedation and multi-day sedation for respiratory failure are different settings, and that difference is central to any interpretation.",
-    ],
-    evidence: [source.guan, source.nakahara, source.padis],
-    related: [
-      "remimazolam-vs-propofol-icu-sedation",
-      "remimazolam-vs-standard-of-care-icu",
-      "inhaled-vs-intravenous-sedation-icu",
-    ],
-    about: ["Remimazolam", "Network meta-analysis", "Critical care"],
   },
   {
     slug: "early-vasopressors-fluid-restriction-septic-shock",
@@ -367,16 +342,16 @@ export const studyPages: StudyPage[] = [
     slug: "cerebral-autoregulation-monitoring-cardiac-surgery",
     studyIds: ["autoregulation-cardiac-surgery"],
     topic: "Cardiac anesthesia",
-    title: "Cerebral autoregulation and flow monitoring in cardiac surgery",
+    title: "Cerebral autoregulation and delirium after cardiac surgery",
     seoTitle:
-      "Cerebral Autoregulation Monitoring and Cognition After Cardiac Surgery",
+      "Cerebral Autoregulation, Blood Pressure, and Delirium in Cardiac Surgery",
     description:
-      "PROSPERO-registered review of cerebral autoregulation and flow monitoring for neurocognitive outcomes after cardiac surgery. Under review. Figueiredo FC, et al.",
+      "PROSPERO-registered review of cerebral autoregulation and delirium after adult cardiac surgery, with a correspondence under review. Figueiredo FC, et al.",
     question:
-      "Does monitoring of cerebral autoregulation and flow improve neurocognitive outcomes after cardiac surgery?",
+      "How is cerebral autoregulation related to delirium after cardiac surgery, and does blood pressure guided by it help?",
     context: [
       "Cerebral autoregulation keeps brain blood flow stable across a range of arterial pressures. During cardiopulmonary bypass, a pressure that is adequate for one patient can fall below the lower limit of another. Autoregulation monitoring estimates that limit and turns a fixed pressure target into an individual one.",
-      "The clinical question is whether that individual target protects the brain: less delirium, less cognitive decline, fewer strokes.",
+      "Two questions follow. One is whether impaired autoregulation identifies patients who are likely to have delirium. The other is whether an individual blood-pressure target prevents it. The correspondence addresses both and comments on an article in the British Journal of Anaesthesia.",
     ],
     evidence: [source.brown, source.hogue, source.vu],
     related: [
@@ -403,7 +378,7 @@ export const studyPages: StudyPage[] = [
       "In adults who have valve surgery, how does HTK (Custodiol) compare with blood cardioplegia for myocardial protection?",
     context: [
       "Cardioplegia arrests the heart and protects the myocardium while the aorta is clamped. Histidine-tryptophan-ketoglutarate (HTK, sold as Custodiol) is given as a single dose. Blood cardioplegia is repeated at intervals. A single dose avoids interruptions during a long valve procedure, which is why surgeons and anesthesiologists compare the two.",
-      "The abstract of this review is published in a supplement of Circulation and was listed as a poster at the American Heart Association Scientific Sessions 2026. The full manuscript is in preparation.",
+      "The abstract of this review is published in a supplement of Circulation and was listed as a poster at the American Heart Association Scientific Sessions 2026. The full manuscript is under review at Perfusion.",
     ],
     evidence: [
       {

@@ -107,7 +107,7 @@ test("research collection, combined filters, shared URLs, history, and recovery"
   await page
     .getByRole("button", { name: "Show all research", exact: true })
     .click();
-  await expect(page.locator(".research-records > li")).toHaveCount(19);
+  await expect(page.locator(".research-records > li")).toHaveCount(23);
 });
 
 test("mobile keyboard menu: focus, Escape, route changes, resize", async ({
@@ -201,9 +201,6 @@ test("updated credentials and superseded claims stay consistent", async ({
     "Duolingo English Test 145",
   );
   await expect(page.locator("main")).toContainText("English — C2");
-  await expect(page.locator("main")).not.toContainText(
-    "Cerebral Autoregulation-Guided BP Targets",
-  );
   await expect(page.locator("main")).not.toContainText("71st Brazilian");
   const pdf = await request.get("/cv/Felipe_de_Carvalho_Figueiredo_CV.pdf");
   expect(pdf.status()).toBe(200);
@@ -648,5 +645,36 @@ test("printed congress addresses open the right study page", async ({
   );
   await expect(page.locator("main")).toContainText(
     "The congress holds the results until the presentation",
+  );
+});
+
+test("research totals match the records", async ({ page }) => {
+  await page.goto("/");
+  const facts = page.locator(".research-facts li");
+  await expect(facts.nth(1)).toContainText("5manuscripts under review");
+  await expect(facts.nth(2)).toContainText("10reviews registered in PROSPERO");
+  await page.goto("/research?type=manuscripts");
+  await expect(
+    page.locator(".status-tag--under-review", { hasText: "Under review" }),
+  ).toHaveCount(5);
+  await page.goto("/research?q=PROSPERO");
+  const registrations = await page
+    .locator('.research-records a[href*="crd.york.ac.uk"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  // Ten from Felipe's account, and one that a co-author registered.
+  expect(new Set(registrations).size).toBe(11);
+  expect(registrations).toHaveLength(11);
+});
+
+test("the merged remimazolam page keeps its old address", async ({
+  request,
+}) => {
+  const response = await request.get(
+    "/research/remimazolam-icu-network-meta-analysis",
+    { maxRedirects: 0 },
+  );
+  expect(response.status()).toBe(308);
+  expect(response.headers().location).toBe(
+    "/research/remimazolam-vs-standard-of-care-icu",
   );
 });

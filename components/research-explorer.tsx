@@ -26,14 +26,14 @@ const labels: Record<Locale, Record<Filter, string>> = {
     manuscripts: "Manuscripts",
     accepted: "Accepted for 2027",
     presented: "Abstracts and posters",
-    studies: "Ongoing studies",
+    studies: "Registered reviews",
   },
   "pt-BR": {
     all: "Todos os trabalhos",
     manuscripts: "Manuscritos",
     accepted: "Aceitos para 2027",
     presented: "Resumos e pôsteres",
-    studies: "Estudos em andamento",
+    studies: "Revisões registradas",
   },
 };
 const normalize = (text: string) =>

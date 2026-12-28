@@ -1,7 +1,7 @@
 import {
   acceptedAbstracts,
-  additionalStudies,
   presentations,
+  registeredReviews,
   researchOutputs,
   type Presentation,
 } from "./site";
@@ -42,12 +42,12 @@ export const cases: SelectedCase[] = [
     slug: "cerebral-autoregulation-monitoring-cardiac-surgery",
     topic: words("Cardiac anesthesia", "Anestesia cardíaca"),
     title: words(
-      "Cerebral autoregulation in cardiac surgery",
-      "Autorregulação cerebral em cirurgia cardíaca",
+      "Cerebral autoregulation and delirium",
+      "Autorregulação cerebral e delirium",
     ),
     question: words(
-      "Does monitoring of cerebral autoregulation and flow improve neurocognitive outcomes after cardiac surgery?",
-      "O monitoramento da autorregulação e do fluxo cerebral melhora os desfechos neurocognitivos após cirurgia cardíaca?",
+      "How is cerebral autoregulation related to delirium after cardiac surgery, and does blood pressure guided by it help?",
+      "Qual é a relação entre autorregulação cerebral e delirium após cirurgia cardíaca, e guiar a pressão arterial por ela ajuda?",
     ),
   },
   {
@@ -92,9 +92,11 @@ const methodsPt = (methods?: string) =>
         ? "Revisão sistemática e metanálise de ensaios randomizados"
         : methods.includes("meta-analysis")
           ? "Revisão sistemática e metanálise"
-          : methods === "Systematic review"
-            ? "Revisão sistemática"
-            : "Software de pesquisa";
+          : methods === "Correspondence"
+            ? "Correspondência"
+            : methods === "Systematic review"
+              ? "Revisão sistemática"
+              : "Software de pesquisa";
 
 const whenText = (when: string, locale: Locale) =>
   locale === "en"
@@ -133,10 +135,7 @@ export function getResearchRecords(locale: Locale): ResearchRecord[] {
         id: o.id,
         studyId: o.studyId,
         kind: "manuscripts" as const,
-        group:
-          o.stage === "Under review"
-            ? ("under-review" as const)
-            : ("in-preparation" as const),
+        group: outputGroup(o.stage),
         title: o.title,
         authors: o.authors,
         year: o.year,
@@ -181,18 +180,17 @@ export function getResearchRecords(locale: Locale): ResearchRecord[] {
         path: studyPath(o.studyId),
         tags: "conference congresso " + tagsFor(o.studyId),
       })),
-    ...additionalStudies.map((s) => ({
-      id: s.id,
-      studyId: s.id,
+    ...registeredReviews.map((r) => ({
+      id: r.id,
+      studyId: r.id,
       kind: "studies" as const,
       group: "studies" as const,
-      title: s.title,
-      stage: stageText("Research project", locale),
-      detail: t(
-        "Evidence synthesis on blood-pressure targets after acute brain injury.",
-        "Síntese de evidências sobre metas de pressão arterial após lesão cerebral aguda.",
-      ),
-      tags: "neurocritical care neurocrítico autoregulation autorregulação",
+      title: r.title,
+      stage: stageText("Registered", locale),
+      detail: t("Systematic review", "Revisão sistemática"),
+      registration: r.registration,
+      url: prosperoUrl(r.registration),
+      tags: "PROSPERO protocol protocolo",
     })),
   ];
   return records.sort(
@@ -221,8 +219,8 @@ export function caseOutputs(slug: string, locale: Locale) {
         group: outputGroup(o.stage),
         stage:
           locale === "en"
-            ? `Manuscript ${o.stage.toLowerCase()}`
-            : `Manuscrito ${stageText(o.stage, locale).toLowerCase()}`,
+            ? `${o.methods === "Correspondence" ? "Correspondence" : "Manuscript"} ${o.stage.toLowerCase()}`
+            : `${o.methods === "Correspondence" ? "Correspondência" : "Manuscrito"} ${stageText(o.stage, locale).toLowerCase()}`,
         venue: o.journal,
       })),
   ];
@@ -232,16 +230,20 @@ export function caseOutputs(slug: string, locale: Locale) {
 export const researchTotals = (() => {
   const outputs = researchOutputs.filter((o) => o.status === "published");
   const accepted = acceptedAbstracts.filter((o) => o.status === "published");
+  const underReview = outputs.filter((o) => o.stage === "Under review");
   return {
-    underReview: outputs.filter((o) => o.stage === "Under review").length,
+    underReview: underReview.length,
+    correspondence: underReview.filter((o) => o.methods === "Correspondence")
+      .length,
     accepted: accepted.length,
     acceptedSccm: accepted.filter((o) => o.venue.startsWith("SCCM")).length,
     acceptedAts: accepted.filter((o) => o.venue.startsWith("ATS")).length,
     publishedAbstracts: presentations.filter(
       (o) => o.status === "published" && o.doi,
     ).length,
+    // Records in Felipe's own PROSPERO account.
     registeredReviews: new Set(
-      outputs
+      [...outputs.filter((o) => !o.registeredByCoauthor), ...registeredReviews]
         .map((o) => o.registration)
         .filter((r) => r?.startsWith("PROSPERO ")),
     ).size,

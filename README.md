@@ -34,7 +34,7 @@ PREVIEW_URL=http://127.0.0.1:3001 SCREENSHOT_DIR=/tmp/felipe-preview node script
 - `lib/history.ts`: Portuguese experience translations. Keep the language pair aligned with the same source records.
 - `lib/page-info.ts`, `lib/seo.ts`, `lib/structured-data.ts`: page titles and descriptions, metadata, and the schema.org Person, WebSite and breadcrumb data. Every structured statement must also be visible on the site.
 - `lib/locale.ts`: shared route and status translations. Essential page compositions live in `components/pages`; both languages render the same templates. `app/(en)` and `app/(pt)` provide static document languages without changing established URLs.
-- Counts come from records. A library record can be a study or an output; it is not necessarily a publication. Keep incomplete bylines absent rather than inventing them.
+- Counts come from records. `registeredReviews` holds PROSPERO records that have no manuscript on the site, and `registeredByCoauthor` keeps a co-author's record out of the PROSPERO total. A library record can be a study or an output; it is not necessarily a publication. Keep incomplete bylines absent rather than inventing them.
 - Preserve exact citation titles and author order. Concise selected-case headings are summaries. Specific contributions require evidence beyond author position.
 
 The source for the current data is the user-supplied `Felipe_Figueiredo_CV_1.docx` (December 2026). The [December implementation record](docs/implementation-2026-12.md) lists the changes, the decisions, and the open points. Earlier records remain historical.
