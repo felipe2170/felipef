@@ -59,11 +59,20 @@ export interface ResearchOutput {
   title: string;
   authors?: string;
   year: number;
-  stage: "Under review" | "In preparation";
+  stage: "Under review" | "Under author revision" | "In preparation";
   journal?: string;
   methods?: string;
   registration?: string;
+  /** The PROSPERO record belongs to a co-author and not to Felipe. */
+  registeredByCoauthor?: true;
   status: ContentStatus;
+}
+
+/** Review registered by Felipe in PROSPERO, with no manuscript listed on the site. */
+export interface RegisteredReview {
+  id: string;
+  title: string;
+  registration: string;
 }
 
 export interface Presentation {
@@ -256,8 +265,8 @@ export const researchInterests: ResearchInterest[] = [
 ];
 
 // Source: user-supplied Felipe_Figueiredo_CV_1.docx, modified December 21, 2026.
-// The retained autoregulation project comes from the September 26, 2026 source;
-// the December CV does not list it.
+// Manuscript status, the two BJA titles, and the PROSPERO records come from
+// Felipe on December 28, 2026, and are newer than that CV.
 // Visibility (status) and scholarly progress (stage/format) are separate concepts.
 export const researchContribution =
   "Selected first-author reviews involved question and protocol development, literature searching and screening, project coordination, manuscript drafting, and submission. Statistical analyses were performed in R where applicable; all review stages involved at least two investigators.";
@@ -267,13 +276,26 @@ export const researchOutputs: ResearchOutput[] = [
     id: "autoregulation-cardiac-manuscript",
     studyId: "autoregulation-cardiac-surgery",
     title:
-      "Cerebral Autoregulation and Flow Monitoring for Neurocognitive Outcomes After Cardiac Surgery",
+      "Cerebral autoregulation-guided blood pressure management and delirium: trial overlap and prognostic evidence from a systematic review. Comment on Br J Anaesth 2026; 137: 1577-9",
     authors: "Figueiredo FC, et al",
     year: 2026,
     stage: "Under review",
-    journal: "Journal of Neurosurgical Anesthesiology",
-    methods: "Systematic review",
+    journal: "British Journal of Anaesthesia",
+    methods: "Correspondence",
     registration: "PROSPERO CRD420261474280",
+    status: "published",
+  },
+  {
+    id: "remimazolam-manuscript",
+    studyId: "remimazolam-soc",
+    title:
+      "Chinese-language trials in the evidence for remimazolam sedation during mechanical ventilation: a correspondence of a systematic review",
+    authors: "Figueiredo FC, et al",
+    year: 2026,
+    stage: "Under review",
+    journal: "British Journal of Anaesthesia",
+    methods: "Correspondence",
+    registration: "PROSPERO CRD420261437255",
     status: "published",
   },
   {
@@ -290,6 +312,20 @@ export const researchOutputs: ResearchOutput[] = [
     status: "published",
   },
   {
+    id: "htk-cardioplegia-manuscript",
+    studyId: "htk-cardioplegia",
+    title:
+      "Histidine-Tryptophan-Ketoglutarate (HTK/Custodiol) Cardioplegia Versus Blood Cardioplegia for Myocardial Protection in Adult Valve Surgery: A Systematic Review and Meta-Analysis",
+    authors:
+      "Figueiredo FC, Machado A, Marques MEG, Saffi M, Pinheiro LF, Menezes CRB, Sousa L, Sampaio GM",
+    year: 2026,
+    stage: "Under review",
+    journal: "Perfusion",
+    methods: "Systematic review and meta-analysis",
+    registration: "PROSPERO CRD420261416550",
+    status: "published",
+  },
+  {
     id: "myectomy-mitral-manuscript",
     studyId: "myectomy-mitral",
     title:
@@ -300,6 +336,7 @@ export const researchOutputs: ResearchOutput[] = [
     stage: "Under review",
     methods: "Systematic review and meta-analysis",
     registration: "PROSPERO CRD420261416319",
+    registeredByCoauthor: true,
     status: "published",
   },
   {
@@ -309,34 +346,9 @@ export const researchOutputs: ResearchOutput[] = [
       "Inhaled Versus Intravenous Sedation in Mechanically Ventilated Adults in Intensive Care: A Systematic Review and Meta-Analysis of Randomized Trials",
     authors: "Figueiredo FC, et al",
     year: 2026,
-    stage: "In preparation",
+    stage: "Under author revision",
     methods: "Systematic review and meta-analysis of randomized trials",
     registration: "PROSPERO CRD420261548149",
-    status: "published",
-  },
-  {
-    id: "htk-cardioplegia-manuscript",
-    studyId: "htk-cardioplegia",
-    title:
-      "Histidine-Tryptophan-Ketoglutarate (HTK/Custodiol) Cardioplegia Versus Blood Cardioplegia for Myocardial Protection in Adult Valve Surgery: A Systematic Review and Meta-Analysis",
-    authors:
-      "Figueiredo FC, Machado A, Marques MEG, Saffi M, Pinheiro LF, Menezes CRB, Sousa L, Sampaio GM",
-    year: 2026,
-    stage: "In preparation",
-    methods: "Systematic review and meta-analysis",
-    registration: "PROSPERO CRD420261416550",
-    status: "published",
-  },
-  {
-    id: "remimazolam-network-manuscript",
-    studyId: "remimazolam-network",
-    title:
-      "Remimazolam as a Novel Sedative Agent in Adult Intensive Care Units: A Systematic Review and Network Meta-Analysis",
-    authors: "Figueiredo FC, et al",
-    year: 2026,
-    stage: "In preparation",
-    methods: "Systematic review and network meta-analysis",
-    registration: "PROSPERO CRD420261437255",
     status: "published",
   },
   {
@@ -479,12 +491,36 @@ export const acceptedAbstracts: Presentation[] = [
   })),
 ];
 
-// Retained project from the September source. The December CV does not list it.
-export const additionalStudies = [
+/** Exact titles from Felipe's PROSPERO account, December 28, 2026. */
+export const registeredReviews: RegisteredReview[] = [
+  {
+    id: "tranexamic-acid",
+    title:
+      "Intravenous tranexamic acid in major noncardiac surgery: an updated systematic review and meta-analysis of randomized trials",
+    registration: "PROSPERO CRD420261538194",
+  },
+  {
+    id: "neuraxial-valve-surgery",
+    title:
+      "Neuraxial anesthesia/analgesia as an adjunct to general anesthesia in elective adult aortic and/or mitral valve surgery: a systematic review and meta-analysis of randomized trials",
+    registration: "PROSPERO CRD420261291623",
+  },
+  {
+    id: "bougie-stylet",
+    title:
+      "Protocol for systematic review and meta-analysis on bougie versus stylet as the primary adjunct during hyperangulated videolaryngoscopy in adult intubation",
+    registration: "PROSPERO CRD420261325850",
+  },
   {
     id: "cerebral-autoregulation",
+    title: "Cerebral Autoregulation-Guided BP Targets in Neurocritical Care",
+    registration: "PROSPERO CRD420261369530",
+  },
+  {
+    id: "scramble-therapy",
     title:
-      "Individualized Cerebral Autoregulation-derived Blood-pressure Targets After Acute Brain Injury",
+      "Scramble Therapy For Refractory Cancer-Related Pain In Adults: A Meta Analysis And Systematic Review",
+    registration: "PROSPERO CRD420251053040",
   },
 ];
 

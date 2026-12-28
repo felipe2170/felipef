@@ -143,7 +143,10 @@ export function Cv({ locale = "en" }: { locale?: Locale }) {
     { id: "experience", label: t("Experience", "Experiência") },
     { id: "manuscripts", label: t("Manuscripts", "Manuscritos") },
     { id: "conferences", label: t("Conferences", "Congressos") },
-    { id: "primary", label: t("Ongoing studies", "Estudos em andamento") },
+    {
+      id: "primary",
+      label: t("Registered reviews", "Revisões registradas"),
+    },
     { id: "software", label: "Software" },
     {
       id: "service",
@@ -238,9 +241,9 @@ export function Cv({ locale = "en" }: { locale?: Locale }) {
               items={manuscripts.filter((o) => o.stage === "Under review")}
               locale={locale}
             />
-            <h3>{t("In preparation", "Em preparação")}</h3>
+            <h3>{t("Under author revision", "Em revisão pelos autores")}</h3>
             <Manuscripts
-              items={manuscripts.filter((o) => o.stage === "In preparation")}
+              items={manuscripts.filter((o) => o.stage !== "Under review")}
               locale={locale}
             />
           </section>
@@ -257,12 +260,19 @@ export function Cv({ locale = "en" }: { locale?: Locale }) {
             <Conference items={presented} locale={locale} />
           </section>
           <section className="cv-section" id="primary">
-            <h2>{t("Ongoing studies", "Estudos em andamento")}</h2>
+            <h2>
+              {t("Other registered reviews", "Outras revisões registradas")}
+            </h2>
             <ul className="cv-citations">
               {studyRecords.map((s) => (
                 <li key={s.id}>
                   <h3 lang="en">{s.title}</h3>
-                  <p>{s.detail}</p>
+                  <p>
+                    <a href={s.url}>
+                      {s.registration}
+                      <ArrowIcon direction="diagonal" inline />
+                    </a>
+                  </p>
                 </li>
               ))}
             </ul>

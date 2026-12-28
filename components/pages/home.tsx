@@ -31,7 +31,10 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
     {
       value: totals.underReview,
       label: t("manuscripts under review", "manuscritos em avaliação"),
-      detail: t("Systematic reviews", "Revisões sistemáticas"),
+      detail: t(
+        `Reviews ${totals.underReview - totals.correspondence} · Correspondence ${totals.correspondence}`,
+        `Revisões ${totals.underReview - totals.correspondence} · Correspondências ${totals.correspondence}`,
+      ),
       href: library("manuscripts"),
     },
     {
@@ -41,7 +44,7 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
         "revisões registradas no PROSPERO",
       ),
       detail: t("Protocols are public", "Protocolos públicos"),
-      href: library("manuscripts"),
+      href: `${path("/research")}?q=PROSPERO#research-library`,
     },
     {
       value: totals.publishedAbstracts,

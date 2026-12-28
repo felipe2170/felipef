@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       { source: "/notes/:path*", destination: "/blog/:path*", permanent: true },
+      {
+        source: "/research/remimazolam-icu-network-meta-analysis",
+        destination: "/research/remimazolam-vs-standard-of-care-icu",
+        permanent: true,
+      },
       // Printed QR codes use these addresses. Keep them, and change only the
       // destination. `from` lets the analytics count visits from each code.
       ...acceptedAbstracts.map(({ id, studyId }) => ({

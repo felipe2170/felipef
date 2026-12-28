@@ -35,7 +35,7 @@ export function Research({ locale = "en" }: { locale?: Locale }) {
           {t("All work", "Todos os trabalhos")} <ArrowIcon direction="down" />
         </a>
         <a href="#primary-studies">
-          {t("Ongoing studies", "Estudos em andamento")}{" "}
+          {t("Registered reviews", "Revisões registradas")}{" "}
           <ArrowIcon direction="down" />
         </a>
         <a href="#methods">

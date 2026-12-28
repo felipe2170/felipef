@@ -20,7 +20,9 @@ const cleanTitle = (title: string) => title.replace(/\.$/, "");
 
 function status(record: StudyRecord) {
   if (record.type === "conference") return record.format;
-  return `Manuscript ${record.stage.toLowerCase()}`;
+  const kind =
+    record.methods === "Correspondence" ? "Correspondence" : "Manuscript";
+  return `${kind} ${record.stage.toLowerCase()}`;
 }
 
 /** Bylines give initials only. Do not expand them to full names. */
