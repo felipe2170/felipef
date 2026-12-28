@@ -124,7 +124,6 @@ export const siteProfile: SiteProfile = {
   nameVariants: [
     "Felipe C. Figueiredo",
     "Felipe Carvalho Figueiredo",
-    "Felipe Figueiredo Carvalho",
     "Felipe Figueiredo",
     "Felipe Carvalho",
     "Carvalho Figueiredo, Felipe",
