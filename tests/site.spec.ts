@@ -481,7 +481,6 @@ test("name variants are visible and match the structured data", async ({
   for (const variant of [
     "Felipe C. Figueiredo",
     "Felipe Carvalho Figueiredo",
-    "Felipe Figueiredo Carvalho",
     "Felipe Figueiredo",
     "Felipe Carvalho",
     "Figueiredo FC",
@@ -517,11 +516,15 @@ test("articles carry an author, a date, and a study link", async ({
 });
 
 test("superseded profile statements do not return", async ({ request }) => {
-  for (const route of core) {
+  for (const route of routes) {
     const html = await (await request.get(route)).text();
     for (const phrase of [
       /MD candidate/i,
       /medical student at/i,
+      /final[- ]year/i,
+      /is an? [^.]*medical student/i,
+      // Felipe does not use this order of the surnames.
+      /Figueiredo (de )?Carvalho/i,
       /expected graduation/i,
       /graduation expected/i,
       /language-model outputs/i,
