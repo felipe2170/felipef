@@ -36,6 +36,14 @@ Lighthouse (local production build, simulated phone) was already at 99 for perfo
 - Phones: the home page leaves out the Clinia illustration, which the software page shows.
 - Section spacing is smaller, numerals are uniform, and article images reserve their space.
 
+## Collaboration, measurement and congresses (December 28, 2026)
+
+- Goal set by the user: research collaborations. `/collaborate` (English and Portuguese) states what the user looks for, what the user contributes, the topics, and what to send. The navigation, home page, study pages, Contact page and closing banner link to it.
+- No case study about the Afya tool. The user says that Afya does not allow it.
+- Clinia: "users" now reads "medical students". The user counts different students.
+- Measurement: Vercel Web Analytics (`components/site-analytics.tsx`), only in the production deployment. It sets no cookies. Addresses are sent without search terms. Actions are page views of `/actions/<name>`, because custom events need a paid plan: `cv-pdf`, `cv-docx`, `email`, `linkedin`, `poster-<id>`. Add `data-action` to an element to count it.
+- Congresses: `/go/<abstract id>` leads to the study page, and the QR codes in `docs/congress-2027` use these addresses. Study pages show the congress dates and an embargo note, and accept a poster link after the presentation. Dates come from the SCCM and ATS websites.
+
 ## Search strategy
 
 Audience: the United States, in US English. Portuguese pages keep `hreflang` alternates.
@@ -43,7 +51,7 @@ Audience: the United States, in US English. Portuguese pages keep `hreflang` alt
 1. **Name.** One canonical name on every page, and one `Person` entity with a stable `@id`. The About page shows the variants in visible text, and the structured data repeats only those variants.
 2. **Research topics.** One page for each question at `/research/<slug>` (16 pages). Titles use the terms that clinicians search for. Each page has the exact output title, its status, and published evidence with DOI links.
 3. **Article.** `/blog/inhaled-vs-iv-sedation-icu` covers the topic of the ATS 2027 poster. It uses published work by other groups only.
-4. **Technical.** Unique title and description for each page, breadcrumbs, `BlogPosting` and `ProfilePage` data, a sitemap with 33 URLs, a descriptive portrait file name, and a redirect from the old portrait address.
+4. **Technical.** Unique title and description for each page, breadcrumbs, `BlogPosting` and `ProfilePage` data, a sitemap with 35 URLs, a descriptive portrait file name, and a redirect from the old portrait address.
 
 No page contains hidden text or repeated keyword lists. Position in search results depends on indexing and on external links, so no position is claimed.
 
@@ -67,7 +75,7 @@ No page contains hidden text or repeated keyword lists. Position in search resul
 ## Verification
 
 - TypeScript check and production build: pass.
-- Playwright: 29 tests pass. They cover status codes, axe checks on 19 routes (390 and 1440 px, light and dark), all internal links, unique titles and descriptions, structured data, name variants, and the absence of superseded statements.
+- Playwright: 31 tests pass. They cover status codes, axe checks on 19 routes (390 and 1440 px, light and dark), all internal links, unique titles and descriptions, structured data, name variants, and the absence of superseded statements.
 - A separate axe run covered all 35 pages that existed before the removal of the two studies, light at 1440 px and dark at 390 px. It found one heading-order error on the two CV pages. The error is corrected.
 - One test failed intermittently because it clicked the language link before the previous navigation ended. The test now waits for that navigation, and 40 of 40 repeats pass.
 - Screens were inspected at 320, 390, 768, 1024 and 1440 px, and in print for the CV page.

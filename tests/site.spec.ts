@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { publicRoutes, siteProfile } from "../lib/site";
-import { studyPages } from "../lib/studies";
+import { acceptedAbstracts, publicRoutes, siteProfile } from "../lib/site";
+import { studyPages, studyPath } from "../lib/studies";
 
 const articles = [
   "/blog/inhaled-vs-iv-sedation-icu",
@@ -308,6 +308,7 @@ test("localization, reciprocal alternates, and localized actions", async ({
     "/research",
     "/projects",
     "/cv",
+    "/collaborate",
     "/contact",
   ]) {
     await page.goto("/pt-br" + suffix);
@@ -604,4 +605,45 @@ test("a research card opens its page from any point", async ({ page }) => {
   const box = (await text.boundingBox())!;
   await page.mouse.click(box.x + 20, box.y + box.height / 2);
   await expect(page).toHaveURL(new RegExp(studies[0] + "$"));
+});
+
+test("collaboration page is one step from every main page", async ({
+  page,
+}) => {
+  for (const route of ["/", "/research", studies[0], "/about"]) {
+    await page.goto(route);
+    await expect(
+      page.locator('main a[href="/collaborate"]').first(),
+      route,
+    ).toBeVisible();
+  }
+  await page
+    .getByRole("navigation", { name: "Primary navigation" })
+    .getByRole("link", { name: "Collaborate" })
+    .click();
+  await expect(page.locator("h1")).toHaveText("Research collaboration");
+  await page.getByRole("button", { name: "Reveal email address" }).click();
+  await expect(page.locator('a[href^="mailto:"]')).toBeFocused();
+});
+
+test("printed congress addresses open the right study page", async ({
+  page,
+  request,
+}) => {
+  expect(acceptedAbstracts).toHaveLength(8);
+  for (const { id, studyId } of acceptedAbstracts) {
+    const response = await request.get(`/go/${id}`, { maxRedirects: 0 });
+    expect(response.status(), id).toBe(307);
+    expect(response.headers().location, id).toBe(
+      `${studyPath(studyId)}?from=${id}`,
+    );
+    expect((await request.get(`/go/${id}`)).status(), id).toBe(200);
+  }
+  await page.goto("/go/oxygen-sccm");
+  await expect(page.locator("main")).toContainText(
+    "San Diego, CA, March 14–16, 2027",
+  );
+  await expect(page.locator("main")).toContainText(
+    "The congress holds the results until the presentation",
+  );
 });

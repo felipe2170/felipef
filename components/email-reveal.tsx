@@ -44,6 +44,7 @@ export function EmailReveal({ locale = "en" }: { locale?: "en" | "pt-BR" }) {
         <button
           className="button-link"
           type="button"
+          data-action="email"
           onClick={() => setRevealed(true)}
         >
           {t("Reveal email address", "Mostrar endereço de email")}

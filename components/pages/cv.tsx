@@ -199,11 +199,21 @@ export function Cv({ locale = "en" }: { locale?: Locale }) {
         </p>
       </Intro>
       <div className="cv-actions">
-        <a className="button-link" href={cvDownloads.pdf} download>
+        <a
+          className="button-link"
+          href={cvDownloads.pdf}
+          download
+          data-action="cv-pdf"
+        >
           {t("Download CV (PDF)", "Baixar CV (PDF, em inglês)")}{" "}
           <ArrowIcon direction="down" />
         </a>
-        <a className="text-link" href={cvDownloads.docx} download>
+        <a
+          className="text-link"
+          href={cvDownloads.docx}
+          download
+          data-action="cv-docx"
+        >
           {t("Word version (DOCX)", "Versão Word (DOCX, em inglês)")}{" "}
           <ArrowIcon direction="down" />
         </a>
@@ -269,8 +279,8 @@ export function Cv({ locale = "en" }: { locale?: Locale }) {
                 </h3>
                 <p>
                   {t(
-                    "Open-source web application for clinical notes and case logs during medical internship rotations. About 200 users across multiple Brazilian medical schools.",
-                    "Aplicação web de código aberto para anotações clínicas e registros de casos durante o internato médico. Cerca de 200 usuários em várias faculdades brasileiras.",
+                    "Open-source web application for clinical notes and case logs during medical internship rotations. Adopted by about 200 medical students at several Brazilian medical schools.",
+                    "Aplicação web de código aberto para anotações clínicas e registros de casos durante o internato médico. Adotada por cerca de 200 estudantes de várias faculdades brasileiras.",
                   )}
                 </p>
                 <p>

@@ -39,6 +39,23 @@ export function Contact({ locale = "en" }: { locale?: Locale }) {
         </article>
         <article>
           <div>
+            <h2>{t("Research collaboration", "Colaboração em pesquisa")}</h2>
+            <p>
+              {t(
+                "Topics, methods, and what to send with a proposal.",
+                "Temas, métodos e o que enviar com uma proposta.",
+              )}
+            </p>
+          </div>
+          <Link
+            className="text-link"
+            href={localizedPath("/collaborate", locale)}
+          >
+            {t("How to collaborate", "Como colaborar")} <ArrowIcon />
+          </Link>
+        </article>
+        <article>
+          <div>
             <h2>LinkedIn</h2>
             <p>
               {t(
@@ -85,7 +102,12 @@ export function Contact({ locale = "en" }: { locale?: Locale }) {
             <Link className="text-link" href={localizedPath("/cv", locale)}>
               {t("Read the CV", "Ler o currículo")} <ArrowIcon />
             </Link>
-            <a className="text-link" href={cvDownloads.pdf} download>
+            <a
+              className="text-link"
+              href={cvDownloads.pdf}
+              download
+              data-action="cv-pdf"
+            >
               {t("Download CV (PDF)", "Baixar CV (PDF, em inglês)")}{" "}
               <ArrowIcon direction="down" />
             </a>

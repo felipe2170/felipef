@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { siteProfile } from "./site";
-const essentials = ["", "/about", "/research", "/projects", "/cv", "/contact"];
+const essentials = [
+  "",
+  "/about",
+  "/research",
+  "/projects",
+  "/cv",
+  "/collaborate",
+  "/contact",
+];
 
 export const portraitPath = "/images/felipe-de-carvalho-figueiredo-md.jpg";
 

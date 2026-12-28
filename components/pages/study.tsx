@@ -93,6 +93,21 @@ function Output({ record }: { record: StudyRecord }) {
           </a>
         </p>
       )}
+      {record.type === "conference" && record.poster && (
+        <p>
+          <a href={record.poster} data-action={`poster-${record.id}`}>
+            Poster or slides (PDF)
+          </a>
+        </p>
+      )}
+      {record.type === "conference" &&
+        !record.poster &&
+        outputGroup(record.format) === "accepted" && (
+          <p>
+            The congress holds the results until the presentation, so this page
+            does not report them.
+          </p>
+        )}
       {record.type === "conference" && record.citation && (
         <p>
           {record.citation}{" "}
@@ -208,6 +223,13 @@ export async function StudyPageView({ page }: { page: StudyPage }) {
                   </li>
                 ))}
               </ul>
+            </section>
+            <section>
+              <h2>Work on this question</h2>
+              <p>
+                I am looking for clinicians and research groups to collaborate
+                with. <Link href="/collaborate">Propose a project</Link>
+              </p>
             </section>
             <section>
               <h2>Author of this page</h2>

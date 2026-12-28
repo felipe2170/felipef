@@ -53,11 +53,11 @@ export function Software({ locale = "en" }: { locale?: Locale }) {
         </div>
         <dl className="software-spec">
           <div>
-            <dt>{t("Users", "Usuários")}</dt>
+            <dt>{t("Adoption", "Adoção")}</dt>
             <dd>
               {t(
-                "About 200, at several Brazilian medical schools",
-                "Cerca de 200, em várias faculdades brasileiras",
+                "About 200 medical students at several Brazilian medical schools",
+                "Cerca de 200 estudantes de várias faculdades brasileiras",
               )}
             </dd>
           </div>

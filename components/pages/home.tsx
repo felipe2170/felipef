@@ -99,7 +99,15 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
               <Link className="button-link" href={path("/research")}>
                 {t("View research", "Ver pesquisa")} <ArrowIcon />
               </Link>
-              <a className="text-link" href={cvDownloads.pdf} download>
+              <Link className="text-link" href={path("/collaborate")}>
+                {t("Collaborate", "Colaborar")} <ArrowIcon />
+              </Link>
+              <a
+                className="text-link"
+                href={cvDownloads.pdf}
+                download
+                data-action="cv-pdf"
+              >
                 {t("Download CV (PDF)", "Baixar CV (PDF, em inglês)")}{" "}
                 <ArrowIcon direction="down" />
               </a>
@@ -209,8 +217,8 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
             </h2>
             <p>
               {t(
-                "I built Clinia so that medical students can keep notes and case logs together across rotations. It has about 200 users at several Brazilian medical schools.",
-                "Desenvolvi o Clinia para que estudantes de medicina reúnam anotações e registros de casos ao longo do internato. O Clinia tem cerca de 200 usuários em várias faculdades brasileiras.",
+                "I built Clinia so that medical students can keep notes and case logs together across rotations. About 200 medical students at several Brazilian medical schools have adopted it.",
+                "Desenvolvi o Clinia para que estudantes de medicina reúnam anotações e registros de casos ao longo do internato. Cerca de 200 estudantes de várias faculdades brasileiras adotaram o Clinia.",
               )}
             </p>
             <Link className="text-link" href={path("/projects")}>
