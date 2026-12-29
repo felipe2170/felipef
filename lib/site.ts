@@ -165,7 +165,7 @@ export const siteProfile: SiteProfile = {
     linkedin: "https://www.linkedin.com/in/felipedcfigueiredo",
     github: "https://github.com/felipe2170",
   },
-  cvDate: "2026-12-21",
+  cvDate: "2026-12-28",
   updatedAt: "2026-12-28",
 };
 
@@ -264,9 +264,8 @@ export const researchInterests: ResearchInterest[] = [
   },
 ];
 
-// Source: user-supplied Felipe_Figueiredo_CV_1.docx, modified December 21, 2026.
-// Manuscript status, the two BJA titles, and the PROSPERO records come from
-// Felipe on December 28, 2026, and are newer than that CV.
+// Source: Felipe_Figueiredo_CV_1.docx from Felipe, updated on December 28, 2026.
+// The site and the downloadable CV list the same manuscripts and registrations.
 // Visibility (status) and scholarly progress (stage/format) are separate concepts.
 export const researchContribution =
   "Selected first-author reviews involved question and protocol development, literature searching and screening, project coordination, manuscript drafting, and submission. Statistical analyses were performed in R where applicable; all review stages involved at least two investigators.";
@@ -572,7 +571,7 @@ export const teachingService: Experience[] = [
     status: "published",
   },
   {
-    title: "Volunteer Medical Student",
+    title: "Volunteer Student Physician",
     institution: "Caminhos do Trabalho",
     place: "Brazil",
     period: "2025 — 2026",
@@ -581,7 +580,7 @@ export const teachingService: Experience[] = [
     status: "published",
   },
   {
-    title: "Volunteer Medical Student",
+    title: "Volunteer Student Physician",
     institution: "Brazilian Red Cross",
     place: "Brazil",
     period: "2025 — 2026",

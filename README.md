@@ -37,7 +37,7 @@ PREVIEW_URL=http://127.0.0.1:3001 SCREENSHOT_DIR=/tmp/felipe-preview node script
 - Counts come from records. `registeredReviews` holds PROSPERO records that have no manuscript on the site, and `registeredByCoauthor` keeps a co-author's record out of the PROSPERO total. A library record can be a study or an output; it is not necessarily a publication. Keep incomplete bylines absent rather than inventing them.
 - Preserve exact citation titles and author order. Concise selected-case headings are summaries. Specific contributions require evidence beyond author position.
 
-The source for the current data is the user-supplied `Felipe_Figueiredo_CV_1.docx` (December 2026). The [December implementation record](docs/implementation-2026-12.md) lists the changes, the decisions, and the open points. Earlier records remain historical.
+The source for the current data is `Felipe_Figueiredo_CV_1.docx`, updated on December 28, 2026. The [December implementation record](docs/implementation-2026-12.md) lists the changes, the decisions, and the open points. Earlier records remain historical.
 
 ## Measure visits
 
