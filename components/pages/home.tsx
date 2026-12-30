@@ -94,7 +94,7 @@ export async function Home({ locale = "en" }: { locale?: Locale }) {
             </p>
             <p className="hero-description">
               {t(
-                "I conduct systematic reviews and meta-analyses in perioperative and critical care, develop clinical AI at Afya, and build software for medical learning.",
+                "I am Felipe Figueiredo, MD, an anesthesia and critical care researcher. I conduct systematic reviews and meta-analyses, develop clinical AI at Afya, and build software for medical learning.",
                 "Conduzo revisões sistemáticas e metanálises em medicina perioperatória e terapia intensiva, desenvolvo IA clínica na Afya e crio software para o aprendizado médico.",
               )}
             </p>

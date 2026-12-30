@@ -153,7 +153,7 @@ export function About({ locale = "en" }: { locale?: Locale }) {
           <h2>{t("My name in publications", "Meu nome em publicações")}</h2>
           <p>
             {t(
-              "I publish as Figueiredo FC. My full name is Felipe de Carvalho Figueiredo. Records and searches can also show it as Felipe C. Figueiredo, Felipe Carvalho Figueiredo, Felipe Figueiredo, or Felipe Carvalho. My author identifier is",
+              "I publish as Figueiredo FC. My full name is Felipe de Carvalho Figueiredo. Records and searches can also show it as Felipe C. Figueiredo, Felipe Carvalho Figueiredo, Felipe Figueiredo, or Felipe Carvalho. With my degree, it appears as Felipe Figueiredo, MD, or Dr. Felipe Figueiredo. My author identifier is",
               "Publico como Figueiredo FC. Meu nome completo é Felipe de Carvalho Figueiredo. Registros e buscas também podem trazê-lo como Felipe C. Figueiredo, Felipe Carvalho Figueiredo, Felipe Figueiredo ou Felipe Carvalho. Meu identificador de autor é",
             )}{" "}
             <a href={siteProfile.links.orcid} rel="me">

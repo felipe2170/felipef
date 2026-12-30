@@ -6,11 +6,11 @@ const pages = {
   home: {
     path: "/",
     title: words(
-      "Felipe de Carvalho Figueiredo, MD | Anesthesiology Research",
+      "Felipe Figueiredo, MD | Anesthesia and Critical Care Research",
       "Felipe de Carvalho Figueiredo | Medicina e pesquisa em anestesiologia",
     ),
     description: words(
-      "Felipe C. Figueiredo, MD (UFMG): systematic reviews and meta-analyses in anesthesiology and critical care, clinical AI at Afya. Work accepted for ATS and SCCM 2027.",
+      "Felipe Figueiredo, MD, is an anesthesia and critical care researcher: systematic reviews, meta-analyses, and clinical AI. Work accepted for ATS and SCCM 2027.",
       "Felipe C. Figueiredo, graduado em Medicina pela UFMG: metanálises em anestesiologia e terapia intensiva e desenvolvimento de IA clínica na Afya.",
     ),
   },

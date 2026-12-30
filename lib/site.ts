@@ -134,6 +134,8 @@ export const siteProfile: SiteProfile = {
     "Felipe C. Figueiredo",
     "Felipe Carvalho Figueiredo",
     "Felipe Figueiredo",
+    "Felipe Figueiredo, MD",
+    "Dr. Felipe Figueiredo",
     "Felipe Carvalho",
     "Carvalho Figueiredo, Felipe",
     "Figueiredo, Felipe de Carvalho",
@@ -166,7 +168,7 @@ export const siteProfile: SiteProfile = {
     github: "https://github.com/felipe2170",
   },
   cvDate: "2026-12-28",
-  updatedAt: "2026-12-28",
+  updatedAt: "2026-12-30",
 };
 
 export const experiences: Experience[] = [
