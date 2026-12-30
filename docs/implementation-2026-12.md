@@ -60,7 +60,7 @@ Lighthouse (local production build, simulated phone) was already at 99 for perfo
 
 Audience: the United States, in US English. Portuguese pages keep `hreflang` alternates.
 
-1. **Name.** One canonical name on every page, and one `Person` entity with a stable `@id`. The About page shows the variants in visible text, and the structured data repeats only those variants. Do not add "Felipe Figueiredo (de) Carvalho": the user does not use that order.
+1. **Name.** One canonical name on every page, and one `Person` entity with a stable `@id`. The About page shows the variants in visible text, and the structured data repeats only those variants. Do not add "Felipe Figueiredo (de) Carvalho": the user does not use that order. The home title and text use "Felipe Figueiredo, MD". "Dr. Felipe Figueiredo" appears once, on the English About page. Write "researcher" and not "anesthesiologist" until the user has that qualification.
 2. **Research topics.** One page for each question at `/research/<slug>` (15 pages). Titles use the terms that clinicians search for. Each page has the exact output title, its status, and published evidence with DOI links.
 3. **Article.** `/blog/inhaled-vs-iv-sedation-icu` covers the topic of the ATS 2027 poster. It uses published work by other groups only.
 4. **Technical.** Unique title and description for each page, breadcrumbs, `BlogPosting` and `ProfilePage` data, a sitemap with 34 URLs, a descriptive portrait file name, and a redirect from the old portrait address.

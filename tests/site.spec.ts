@@ -479,6 +479,8 @@ test("name variants are visible and match the structured data", async ({
     "Felipe C. Figueiredo",
     "Felipe Carvalho Figueiredo",
     "Felipe Figueiredo",
+    "Felipe Figueiredo, MD",
+    "Dr. Felipe Figueiredo",
     "Felipe Carvalho",
     "Figueiredo FC",
   ]) {
